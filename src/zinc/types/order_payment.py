@@ -4,7 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .margin_spec import MarginSpec
+from .order_payment_margin import OrderPaymentMargin
 from .order_payment_mode import OrderPaymentMode
 
 
@@ -28,9 +28,14 @@ class OrderPayment(UniversalBaseModel):
     Connect mode: the end-customer's Stripe Customer id (cus_…) on the connected account. Required to charge a *reusable* saved card off-session; omit only for a one-time, unattached payment method.
     """
 
-    margin: typing.Optional[MarginSpec] = pydantic.Field(default=None)
+    margin: typing.Optional[OrderPaymentMargin] = pydantic.Field(default=None)
     """
     Connect mode: the customer's margin on the order.
+    """
+
+    customer_charge: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Connect mode with margin type 'remainder': exactly what the end-customer's card is charged, in cents. Must cover max_price plus Zinc's fee and Stripe's processing fee; you keep the rest.
     """
 
     if IS_PYDANTIC_V2:

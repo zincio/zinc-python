@@ -29,6 +29,7 @@ if typing.TYPE_CHECKING:
     from .components_queue import ComponentsQueue
     from .coverage_info import CoverageInfo
     from .coverage_platform import CoveragePlatform
+    from .credential_account_type import CredentialAccountType
     from .customer_notification_status import CustomerNotificationStatus
     from .customer_notifications import CustomerNotifications
     from .delivery_map_point import DeliveryMapPoint
@@ -53,7 +54,6 @@ if typing.TYPE_CHECKING:
     from .lifetime_v1stats_source import LifetimeV1StatsSource
     from .line_rejection import LineRejection
     from .margin_spec import MarginSpec
-    from .margin_spec_type import MarginSpecType
     from .order_buying_account import OrderBuyingAccount
     from .order_cart_item import OrderCartItem
     from .order_connect_info import OrderConnectInfo
@@ -67,6 +67,12 @@ if typing.TYPE_CHECKING:
     from .order_payment import OrderPayment
     from .order_payment_info import OrderPaymentInfo
     from .order_payment_info_mode import OrderPaymentInfoMode
+    from .order_payment_margin import (
+        OrderPaymentMargin,
+        OrderPaymentMargin_Flat,
+        OrderPaymentMargin_Percent,
+        OrderPaymentMargin_Remainder,
+    )
     from .order_payment_mode import OrderPaymentMode
     from .order_price_components import OrderPriceComponents
     from .order_product import OrderProduct
@@ -88,6 +94,7 @@ if typing.TYPE_CHECKING:
     from .public_tracking_response import PublicTrackingResponse
     from .public_tracking_shipment import PublicTrackingShipment
     from .recent_call import RecentCall
+    from .remainder_margin_spec import RemainderMarginSpec
     from .retailer_check_checkout import RetailerCheckCheckout
     from .retailer_check_evidence import RetailerCheckEvidence
     from .retailer_check_response import RetailerCheckResponse
@@ -126,6 +133,10 @@ if typing.TYPE_CHECKING:
     from .usage_metric import UsageMetric
     from .user_usage_response import UserUsageResponse
     from .validation_error import ValidationError
+    from .validation_error_details import ValidationErrorDetails
+    from .validation_error_envelope import ValidationErrorEnvelope
+    from .validation_error_envelope_code import ValidationErrorEnvelopeCode
+    from .validation_error_field import ValidationErrorField
     from .validation_error_loc_item import ValidationErrorLocItem
     from .wallet_fee_allowance import WalletFeeAllowance
     from .wallet_response import WalletResponse
@@ -157,6 +168,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ComponentsQueue": ".components_queue",
     "CoverageInfo": ".coverage_info",
     "CoveragePlatform": ".coverage_platform",
+    "CredentialAccountType": ".credential_account_type",
     "CustomerNotificationStatus": ".customer_notification_status",
     "CustomerNotifications": ".customer_notifications",
     "DeliveryMapPoint": ".delivery_map_point",
@@ -181,7 +193,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LifetimeV1StatsSource": ".lifetime_v1stats_source",
     "LineRejection": ".line_rejection",
     "MarginSpec": ".margin_spec",
-    "MarginSpecType": ".margin_spec_type",
     "OrderBuyingAccount": ".order_buying_account",
     "OrderCartItem": ".order_cart_item",
     "OrderConnectInfo": ".order_connect_info",
@@ -195,6 +206,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrderPayment": ".order_payment",
     "OrderPaymentInfo": ".order_payment_info",
     "OrderPaymentInfoMode": ".order_payment_info_mode",
+    "OrderPaymentMargin": ".order_payment_margin",
+    "OrderPaymentMargin_Flat": ".order_payment_margin",
+    "OrderPaymentMargin_Percent": ".order_payment_margin",
+    "OrderPaymentMargin_Remainder": ".order_payment_margin",
     "OrderPaymentMode": ".order_payment_mode",
     "OrderPriceComponents": ".order_price_components",
     "OrderProduct": ".order_product",
@@ -216,6 +231,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PublicTrackingResponse": ".public_tracking_response",
     "PublicTrackingShipment": ".public_tracking_shipment",
     "RecentCall": ".recent_call",
+    "RemainderMarginSpec": ".remainder_margin_spec",
     "RetailerCheckCheckout": ".retailer_check_checkout",
     "RetailerCheckEvidence": ".retailer_check_evidence",
     "RetailerCheckResponse": ".retailer_check_response",
@@ -254,6 +270,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UsageMetric": ".usage_metric",
     "UserUsageResponse": ".user_usage_response",
     "ValidationError": ".validation_error",
+    "ValidationErrorDetails": ".validation_error_details",
+    "ValidationErrorEnvelope": ".validation_error_envelope",
+    "ValidationErrorEnvelopeCode": ".validation_error_envelope_code",
+    "ValidationErrorField": ".validation_error_field",
     "ValidationErrorLocItem": ".validation_error_loc_item",
     "WalletFeeAllowance": ".wallet_fee_allowance",
     "WalletResponse": ".wallet_response",
@@ -309,6 +329,7 @@ __all__ = [
     "ComponentsQueue",
     "CoverageInfo",
     "CoveragePlatform",
+    "CredentialAccountType",
     "CustomerNotificationStatus",
     "CustomerNotifications",
     "DeliveryMapPoint",
@@ -333,7 +354,6 @@ __all__ = [
     "LifetimeV1StatsSource",
     "LineRejection",
     "MarginSpec",
-    "MarginSpecType",
     "OrderBuyingAccount",
     "OrderCartItem",
     "OrderConnectInfo",
@@ -347,6 +367,10 @@ __all__ = [
     "OrderPayment",
     "OrderPaymentInfo",
     "OrderPaymentInfoMode",
+    "OrderPaymentMargin",
+    "OrderPaymentMargin_Flat",
+    "OrderPaymentMargin_Percent",
+    "OrderPaymentMargin_Remainder",
     "OrderPaymentMode",
     "OrderPriceComponents",
     "OrderProduct",
@@ -368,6 +392,7 @@ __all__ = [
     "PublicTrackingResponse",
     "PublicTrackingShipment",
     "RecentCall",
+    "RemainderMarginSpec",
     "RetailerCheckCheckout",
     "RetailerCheckEvidence",
     "RetailerCheckResponse",
@@ -406,6 +431,10 @@ __all__ = [
     "UsageMetric",
     "UserUsageResponse",
     "ValidationError",
+    "ValidationErrorDetails",
+    "ValidationErrorEnvelope",
+    "ValidationErrorEnvelopeCode",
+    "ValidationErrorField",
     "ValidationErrorLocItem",
     "WalletFeeAllowance",
     "WalletResponse",

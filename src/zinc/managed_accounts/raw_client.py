@@ -11,6 +11,7 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
+from ..types.credential_account_type import CredentialAccountType
 from ..types.retailer_credentials_list_response import RetailerCredentialsListResponse
 from ..types.retailer_credentials_response import RetailerCredentialsResponse
 from pydantic import ValidationError
@@ -110,6 +111,7 @@ class RawManagedAccountsClient:
         totp_secret: typing.Optional[str] = OMIT,
         card_number: typing.Optional[str] = OMIT,
         retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        account_type: typing.Optional[CredentialAccountType] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[RetailerCredentialsResponse]:
         """
@@ -142,6 +144,9 @@ class RawManagedAccountsClient:
 
         retailer_config : typing.Optional[typing.Dict[str, typing.Any]]
 
+        account_type : typing.Optional[CredentialAccountType]
+            `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -160,6 +165,7 @@ class RawManagedAccountsClient:
                 "totp_secret": totp_secret,
                 "card_number": card_number,
                 "retailer_config": retailer_config,
+                "account_type": account_type,
             },
             headers={
                 "content-type": "application/json",
@@ -209,6 +215,7 @@ class RawManagedAccountsClient:
         totp_secret: typing.Optional[str] = OMIT,
         card_number: typing.Optional[str] = OMIT,
         retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        account_type: typing.Optional[CredentialAccountType] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[RetailerCredentialsResponse]:
         """
@@ -235,6 +242,9 @@ class RawManagedAccountsClient:
         retailer_config : typing.Optional[typing.Dict[str, typing.Any]]
             Merged into the stored config key by key: a key you send replaces that key, a key set to null is removed, and keys you omit are kept.
 
+        account_type : typing.Optional[CredentialAccountType]
+            `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. Omit to keep the current type. Moving the account to a storefront without business accounts resets it to `personal`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -253,6 +263,7 @@ class RawManagedAccountsClient:
                 "totp_secret": totp_secret,
                 "card_number": card_number,
                 "retailer_config": retailer_config,
+                "account_type": account_type,
             },
             headers={
                 "content-type": "application/json",
@@ -438,6 +449,7 @@ class AsyncRawManagedAccountsClient:
         totp_secret: typing.Optional[str] = OMIT,
         card_number: typing.Optional[str] = OMIT,
         retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        account_type: typing.Optional[CredentialAccountType] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[RetailerCredentialsResponse]:
         """
@@ -470,6 +482,9 @@ class AsyncRawManagedAccountsClient:
 
         retailer_config : typing.Optional[typing.Dict[str, typing.Any]]
 
+        account_type : typing.Optional[CredentialAccountType]
+            `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -488,6 +503,7 @@ class AsyncRawManagedAccountsClient:
                 "totp_secret": totp_secret,
                 "card_number": card_number,
                 "retailer_config": retailer_config,
+                "account_type": account_type,
             },
             headers={
                 "content-type": "application/json",
@@ -537,6 +553,7 @@ class AsyncRawManagedAccountsClient:
         totp_secret: typing.Optional[str] = OMIT,
         card_number: typing.Optional[str] = OMIT,
         retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        account_type: typing.Optional[CredentialAccountType] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[RetailerCredentialsResponse]:
         """
@@ -563,6 +580,9 @@ class AsyncRawManagedAccountsClient:
         retailer_config : typing.Optional[typing.Dict[str, typing.Any]]
             Merged into the stored config key by key: a key you send replaces that key, a key set to null is removed, and keys you omit are kept.
 
+        account_type : typing.Optional[CredentialAccountType]
+            `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. Omit to keep the current type. Moving the account to a storefront without business accounts resets it to `personal`.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -581,6 +601,7 @@ class AsyncRawManagedAccountsClient:
                 "totp_secret": totp_secret,
                 "card_number": card_number,
                 "retailer_config": retailer_config,
+                "account_type": account_type,
             },
             headers={
                 "content-type": "application/json",

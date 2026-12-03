@@ -4,10 +4,15 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .error_detail import ErrorDetail
 
 
 class PaymentRequiredErrorBody(UniversalBaseModel):
-    detail: str
+    error: ErrorDetail
+    detail: str = pydantic.Field()
+    """
+    Same text as `error.message`, kept for clients that read it. Prefer `error`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

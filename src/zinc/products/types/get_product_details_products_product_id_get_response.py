@@ -99,7 +99,7 @@ class GetProductDetailsProductsProductIdGetResponse(UniversalBaseModel):
 
     price: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Price in cents (minor units of `currency_code` on Etsy). Amazon: the buy-box price, which is not always present and is often not the cheapest offer — use the offers endpoint for pricing. Best Buy: the `New` condition price. Shopify: the default variant's price.
+    Price in cents (minor units of `currency_code` on Etsy). Amazon: the buy-box price, which is not always present and is often not the cheapest offer — use the offers endpoint for pricing; when `prime_only` is set, the Prime member price. Best Buy: the `New` condition price. Shopify: the default variant's price.
     """
 
     stars: typing.Optional[float] = pydantic.Field(default=None)
@@ -191,6 +191,16 @@ class GetProductDetailsProductsProductIdGetResponse(UniversalBaseModel):
     ship_price: typing.Optional[int] = pydantic.Field(default=None)
     """
     Amazon only. Shipping price in cents.
+    """
+
+    prime_only: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Amazon only. `price` is a Prime-exclusive deal price, available only to Prime members. Amazon Business orders don't get it: see `non_prime_price`.
+    """
+
+    non_prime_price: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Amazon only. When `prime_only` is set, the price in cents everyone else pays, from the buy box. Omitted otherwise or when it couldn't be read. Amazon Business may price the item differently again.
     """
 
     question_count: typing.Optional[int] = pydantic.Field(default=None)

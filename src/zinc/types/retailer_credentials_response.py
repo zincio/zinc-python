@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .credential_account_type import CredentialAccountType
 
 
 class RetailerCredentialsResponse(UniversalBaseModel):
@@ -57,6 +58,11 @@ class RetailerCredentialsResponse(UniversalBaseModel):
     """
 
     retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = None
+    account_type: typing.Optional[CredentialAccountType] = pydantic.Field(default=None)
+    """
+    `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
+    """
+
     forwarding_email: str = pydantic.Field()
     """
     Email address to forward retailer emails to for verification and 2FA code extraction.

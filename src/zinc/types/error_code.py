@@ -11,6 +11,7 @@ ErrorCode = typing.Union[
         "account_suspended",
         "not_found",
         "already_exists",
+        "conflict",
         "validation_error",
         "insufficient_funds",
         "authorization_pending",

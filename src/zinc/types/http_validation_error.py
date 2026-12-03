@@ -5,10 +5,19 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .validation_error import ValidationError
+from .validation_error_envelope import ValidationErrorEnvelope
 
 
 class HttpValidationError(UniversalBaseModel):
-    detail: typing.Optional[typing.List[ValidationError]] = None
+    """
+    Body of every request-validation 422.
+    """
+
+    error: ValidationErrorEnvelope
+    detail: typing.List[ValidationError] = pydantic.Field()
+    """
+    FastAPI's raw validation errors, kept for clients that already parse them. Prefer `error`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

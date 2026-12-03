@@ -4,7 +4,6 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .margin_spec_type import MarginSpecType
 
 
 class MarginSpec(UniversalBaseModel):
@@ -12,7 +11,6 @@ class MarginSpec(UniversalBaseModel):
     Customer's markup on the order cost (computed before fees).
     """
 
-    type: MarginSpecType
     value: float = pydantic.Field()
     """
     Cents when type='flat'; a percentage when type='percent' (e.g. 15 == 15%).

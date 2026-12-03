@@ -1361,6 +1361,12 @@ product's would be misleading; `brand` carries the shop name, and the
 details endpoint reports the shop's rating explicitly. `product_id` is the
 numeric listing id.
 
+**amazon-ae results are priced in UAE dirhams**: `price` is in fils
+(hundredths of a dirham) and `currency_code` is `AED` on every result.
+Prices are not converted.
+
+A search page that comes back with no results is not billed.
+
 **Billing.** This is a metered data call: $0.01 is drawn from your wallet per successful request, before any order is placed. An empty wallet gets `402` instead. Sandbox (`zn_test_`) calls are free, return synthetic sample data (marked `X-Zinc-Test-Data: synthetic`) and never touch the live wallet, up to 10,000 per account per UTC day; past that they get `429` until midnight UTC.
 </dd>
 </dl>
@@ -1411,7 +1417,7 @@ client.products.search_products(
 <dl>
 <dd>
 
-**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. A Shopify store not yet in Zinc's catalog is added on a live key's first request for it by domain; any other unknown value is a 422. Responses carry the slug.
+**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, amazon-ae, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. A Shopify store not yet in Zinc's catalog is added on a live key's first request for it by domain; any other unknown value is a 422. Responses carry the slug.
     
 </dd>
 </dl>
@@ -1662,7 +1668,7 @@ client.products.get_product_offers(
 <dl>
 <dd>
 
-**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. Stores not in Zinc's catalog are rejected with a 422. Responses carry the slug.
+**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, amazon-ae, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. Stores not in Zinc's catalog are rejected with a 422. Responses carry the slug.
     
 </dd>
 </dl>
@@ -1807,7 +1813,7 @@ client.products.get_product_details(
 <dl>
 <dd>
 
-**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. A Shopify store not yet in Zinc's catalog is added on a live key's first request for it by domain; any other unknown value is a 422. Responses carry the slug.
+**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, amazon-ae, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. A Shopify store not yet in Zinc's catalog is added on a live key's first request for it by domain; any other unknown value is a 422. Responses carry the slug.
     
 </dd>
 </dl>
@@ -2197,6 +2203,14 @@ client.managed_accounts.create_retailer_credentials(
 <dl>
 <dd>
 
+**account_type:** `typing.Optional[CredentialAccountType]` — `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -2320,6 +2334,14 @@ client.managed_accounts.update_retailer_credentials(
 <dd>
 
 **retailer_config:** `typing.Optional[typing.Dict[str, typing.Any]]` — Merged into the stored config key by key: a key you send replaces that key, a key set to null is removed, and keys you omit are kept.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_type:** `typing.Optional[CredentialAccountType]` — `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. Omit to keep the current type. Moving the account to a storefront without business accounts resets it to `personal`.
     
 </dd>
 </dl>
@@ -2813,6 +2835,10 @@ the *shop*, not the listing, and reporting a seller's rating as the
 product's would be misleading; `brand` carries the shop name, and the
 details endpoint reports the shop's rating explicitly. `product_id` is the
 numeric listing id.
+
+**amazon-ae results are priced in UAE dirhams**: `price` is in fils
+(hundredths of a dirham) and `currency_code` is `AED` on every result.
+Prices are not converted.
 </dd>
 </dl>
 </dd>
@@ -2862,7 +2888,7 @@ client.agent.product_search(
 <dl>
 <dd>
 
-**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. Stores not in Zinc's catalog are rejected with a 422. Responses carry the slug.
+**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, amazon-ae, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. Stores not in Zinc's catalog are rejected with a 422. Responses carry the slug.
     
 </dd>
 </dl>
@@ -3005,7 +3031,7 @@ client.agent.product_offers(
 <dl>
 <dd>
 
-**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. Stores not in Zinc's catalog are rejected with a 422. Responses carry the slug.
+**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, amazon-ae, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. Stores not in Zinc's catalog are rejected with a 422. Responses carry the slug.
     
 </dd>
 </dl>
@@ -3140,7 +3166,7 @@ client.agent.product_details(
 <dl>
 <dd>
 
-**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. Stores not in Zinc's catalog are rejected with a 422. Responses carry the slug.
+**retailer:** `str` — Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, amazon-ae, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. Stores not in Zinc's catalog are rejected with a 422. Responses carry the slug.
     
 </dd>
 </dl>

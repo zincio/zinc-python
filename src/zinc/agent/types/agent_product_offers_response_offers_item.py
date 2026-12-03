@@ -20,7 +20,7 @@ class AgentProductOffersResponseOffersItem(UniversalBaseModel):
 
     price: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Item price in cents, excluding shipping.
+    Item price in cents, excluding shipping. On a `prime_only` offer, the Prime member price.
     """
 
     condition: typing.Optional[AgentProductOffersResponseOffersItemCondition] = pydantic.Field(default=None)
@@ -45,7 +45,12 @@ class AgentProductOffersResponseOffersItem(UniversalBaseModel):
 
     prime_only: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Amazon only. Only Prime members can buy this offer.
+    Amazon only. Only Prime members can buy this offer at `price`, e.g. a Prime-exclusive deal. Amazon Business orders don't get that price: see `non_prime_price`.
+    """
+
+    non_prime_price: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Amazon only. On a `prime_only` New offer, the price in cents everyone else pays, read from the product page's buy box. Omitted when the offer isn't `prime_only` or the price couldn't be read. Amazon Business may price the item differently again.
     """
 
     international: typing.Optional[bool] = pydantic.Field(default=None)
