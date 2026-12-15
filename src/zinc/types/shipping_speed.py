@@ -2,4 +2,4 @@
 
 import typing
 
-ShippingSpeed = typing.Union[typing.Literal["fast_free", "fastest"], typing.Any]
+ShippingSpeed = typing.Union[typing.Literal["fast_free", "fastest", "consolidated"], typing.Any]

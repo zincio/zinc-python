@@ -19,6 +19,7 @@ ErrorCode = typing.Union[
         "expired_token",
         "access_denied",
         "payment_failed",
+        "payment_pending",
         "payment_method_required",
         "payment_required",
         "invalid_payment_method",

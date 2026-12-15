@@ -8,7 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 class RecentCall(UniversalBaseModel):
     """
-    A single metered data-API call, for the "recent activity" table.
+    A single data-API call, for the "recent activity" table.
     """
 
     endpoint: str

@@ -12,8 +12,7 @@ class CustomerNotifications(UniversalBaseModel):
 
     Providing this block opts the order into the notifications add-on: a
     per-order surcharge is applied and the public tracking page becomes
-    reachable for the order. The feature is gated server-side by
-    ``customer_emails_enabled``; while that's off the block has no effect.
+    reachable for the order.
     """
 
     email: str = pydantic.Field()

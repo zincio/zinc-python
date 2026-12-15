@@ -20,8 +20,10 @@ from ..types.address import Address
 from ..types.bulk_batch_list_response import BulkBatchListResponse
 from ..types.bulk_batch_response import BulkBatchResponse
 from ..types.bulk_validate_response import BulkValidateResponse
+from ..types.cancel_order_request import CancelOrderRequest
 from ..types.customer_notifications import CustomerNotifications
 from ..types.fulfillment_preferences import FulfillmentPreferences
+from ..types.order_cancellation_response import OrderCancellationResponse
 from ..types.order_list_response import OrderListResponse
 from ..types.order_payment import OrderPayment
 from ..types.order_product import OrderProduct
@@ -1004,10 +1006,18 @@ class RawOrdersClient:
         order_id: str,
         *,
         authorization: typing.Optional[str] = None,
+        request: typing.Optional[CancelOrderRequest] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[None]:
+    ) -> HttpResponse[typing.Optional[OrderCancellationResponse]]:
         """
-        Cancel an order by its ID. Orders can only be cancelled if they are pending.
+        Cancel an order by its ID.
+
+        A pending order is cancelled and refunded at once (`204`). Where enabled, a
+        placed order that hasn't shipped can be cancelled too: Zinc asks the
+        retailer and answers `202` with the cancellation, which ends in
+        `order.cancelled` or `order.cancellation_failed`; calling again while it
+        runs returns the same cancellation. Otherwise `409 order_not_cancellable`
+        with `details.reason`.
 
         Parameters
         ----------
@@ -1015,24 +1025,41 @@ class RawOrdersClient:
 
         authorization : typing.Optional[str]
 
+        request : typing.Optional[CancelOrderRequest]
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[None]
+        HttpResponse[typing.Optional[OrderCancellationResponse]]
+            A placed, unshipped order: the cancel was asked of the retailer. Watch `order.cancelled` / `order.cancellation_failed`, or this order's `cancellation`.
         """
         _response = self._client_wrapper.httpx_client.request(
             f"orders/{encode_path_param(order_id)}/cancel",
             method="POST",
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=typing.Optional[CancelOrderRequest], direction="write"
+            ),
             headers={
+                "content-type": "application/json",
                 "authorization": str(authorization) if authorization is not None else None,
             },
             request_options=request_options,
+            omit=OMIT,
         )
         try:
-            if 200 <= _response.status_code < 300:
+            if _response is None or not _response.text.strip():
                 return HttpResponse(response=_response, data=None)
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    typing.Optional[OrderCancellationResponse],
+                    parse_obj_as(
+                        type_=typing.Optional[OrderCancellationResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
             if _response.status_code == 422:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
@@ -2025,10 +2052,18 @@ class AsyncRawOrdersClient:
         order_id: str,
         *,
         authorization: typing.Optional[str] = None,
+        request: typing.Optional[CancelOrderRequest] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[None]:
+    ) -> AsyncHttpResponse[typing.Optional[OrderCancellationResponse]]:
         """
-        Cancel an order by its ID. Orders can only be cancelled if they are pending.
+        Cancel an order by its ID.
+
+        A pending order is cancelled and refunded at once (`204`). Where enabled, a
+        placed order that hasn't shipped can be cancelled too: Zinc asks the
+        retailer and answers `202` with the cancellation, which ends in
+        `order.cancelled` or `order.cancellation_failed`; calling again while it
+        runs returns the same cancellation. Otherwise `409 order_not_cancellable`
+        with `details.reason`.
 
         Parameters
         ----------
@@ -2036,24 +2071,41 @@ class AsyncRawOrdersClient:
 
         authorization : typing.Optional[str]
 
+        request : typing.Optional[CancelOrderRequest]
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[None]
+        AsyncHttpResponse[typing.Optional[OrderCancellationResponse]]
+            A placed, unshipped order: the cancel was asked of the retailer. Watch `order.cancelled` / `order.cancellation_failed`, or this order's `cancellation`.
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"orders/{encode_path_param(order_id)}/cancel",
             method="POST",
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=typing.Optional[CancelOrderRequest], direction="write"
+            ),
             headers={
+                "content-type": "application/json",
                 "authorization": str(authorization) if authorization is not None else None,
             },
             request_options=request_options,
+            omit=OMIT,
         )
         try:
-            if 200 <= _response.status_code < 300:
+            if _response is None or not _response.text.strip():
                 return AsyncHttpResponse(response=_response, data=None)
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    typing.Optional[OrderCancellationResponse],
+                    parse_obj_as(
+                        type_=typing.Optional[OrderCancellationResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 422:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),

@@ -32,7 +32,14 @@ class UsageClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UserUsageResponse:
         """
-        The caller's own data-API usage over a trailing window, per endpoint.
+        Your placed orders and data API calls over a trailing window of whole
+        UTC days, each with a daily series, the previous window's total for
+        comparison, and the Zinc fees charged in the window (in cents).
+
+        Fees cover Zinc's own charges (per-order API fees and Data API fees), not
+        the cost of goods, and are reported as charged, before any refunds. On an
+        invoiced plan they appear as they accrue, before the monthly invoice.
+        Test-mode keys return test-mode usage.
 
         Parameters
         ----------
@@ -91,7 +98,14 @@ class AsyncUsageClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UserUsageResponse:
         """
-        The caller's own data-API usage over a trailing window, per endpoint.
+        Your placed orders and data API calls over a trailing window of whole
+        UTC days, each with a daily series, the previous window's total for
+        comparison, and the Zinc fees charged in the window (in cents).
+
+        Fees cover Zinc's own charges (per-order API fees and Data API fees), not
+        the cost of goods, and are reported as charged, before any refunds. On an
+        invoiced plan they appear as they accrue, before the monthly invoice.
+        Test-mode keys return test-mode usage.
 
         Parameters
         ----------

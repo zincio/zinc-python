@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .case_summary import CaseSummary
 from .customer_notification_status import CustomerNotificationStatus
 from .order_buying_account import OrderBuyingAccount
+from .order_cancellation_response import OrderCancellationResponse
 from .order_connect_info import OrderConnectInfo
 from .order_fulfillment import OrderFulfillment
 from .order_item_response import OrderItemResponse
@@ -79,6 +80,21 @@ class OrderResponse(UniversalBaseModel):
     status_checked_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     When Zinc last got an answer about this order's status or tracking from the retailer or a carrier (UTC). An answer of 'no tracking yet' counts; failed attempts do not. Null until the first successful check.
+    """
+
+    cancellable: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether `POST /orders/{id}/cancel` would be accepted now. Null where cancelling placed orders is not enabled.
+    """
+
+    cancellable_reason: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When `cancellable` is false, why: `already_shipped`, `already_final`, `retailer_unsupported`, `cancellation_in_progress`, `order_in_progress`, `retailer_declined` (an earlier cancel was refused) or `too_many_attempts`.
+    """
+
+    cancellation: typing.Optional[OrderCancellationResponse] = pydantic.Field(default=None)
+    """
+    The latest request to cancel this order after it was placed, if any.
     """
 
     created_at: dt.datetime

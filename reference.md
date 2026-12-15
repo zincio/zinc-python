@@ -1234,7 +1234,7 @@ client.orders.get_order_timeline(
 </dl>
 </details>
 
-<details><summary><code>client.orders.<a href="src/zinc/orders/client.py">cancel_order</a>(...)</code></summary>
+<details><summary><code>client.orders.<a href="src/zinc/orders/client.py">cancel_order</a>(...) -> typing.Optional[OrderCancellationResponse]</code></summary>
 <dl>
 <dd>
 
@@ -1246,7 +1246,14 @@ client.orders.get_order_timeline(
 <dl>
 <dd>
 
-Cancel an order by its ID. Orders can only be cancelled if they are pending.
+Cancel an order by its ID.
+
+A pending order is cancelled and refunded at once (`204`). Where enabled, a
+placed order that hasn't shipped can be cancelled too: Zinc asks the
+retailer and answers `202` with the cancellation, which ends in
+`order.cancelled` or `order.cancellation_failed`; calling again while it
+runs returns the same cancellation. Otherwise `409 order_not_cancellable`
+with `details.reason`.
 </dd>
 </dl>
 </dd>
@@ -1261,7 +1268,7 @@ Cancel an order by its ID. Orders can only be cancelled if they are pending.
 <dd>
 
 ```python
-from zinc import ZincClient
+from zinc import ZincClient, CancelOrderRequest
 from zinc.environment import ZincClientEnvironment
 
 client = ZincClient(
@@ -1271,6 +1278,7 @@ client = ZincClient(
 
 client.orders.cancel_order(
     order_id="order_id",
+    request=CancelOrderRequest(),
 )
 
 ```
@@ -1296,6 +1304,14 @@ client.orders.cancel_order(
 <dd>
 
 **authorization:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `typing.Optional[CancelOrderRequest]` 
     
 </dd>
 </dl>
@@ -4178,7 +4194,14 @@ client.retailers.check_retailer(
 <dl>
 <dd>
 
-The caller's own data-API usage over a trailing window, per endpoint.
+Your placed orders and data API calls over a trailing window of whole
+UTC days, each with a daily series, the previous window's total for
+comparison, and the Zinc fees charged in the window (in cents).
+
+Fees cover Zinc's own charges (per-order API fees and Data API fees), not
+the cost of goods, and are reported as charged, before any refunds. On an
+invoiced plan they appear as they accrue, before the monthly invoice.
+Test-mode keys return test-mode usage.
 </dd>
 </dl>
 </dd>

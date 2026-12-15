@@ -8,10 +8,10 @@
       "class_name": "ZincClient"
     }
   },
-  "originGitCommit": "1eddffd5ecd96c7630d4aaea584946d195ad7577",
+  "originGitCommit": "1ee406e694c644219bd5b87d19b02ca3aabbe2ff",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "2026.12.3",
+  "requestedVersion": "2026.12.11",
   "ciProvider": "github",
-  "sdkVersion": "2026.12.3"
+  "sdkVersion": "2026.12.11"
 }

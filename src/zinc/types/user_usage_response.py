@@ -4,15 +4,36 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .data_usage_metric import DataUsageMetric
+from .order_usage import OrderUsage
 from .recent_call import RecentCall
-from .usage_metric import UsageMetric
 
 
 class UserUsageResponse(UniversalBaseModel):
-    window_days: int
-    since: str
-    metrics: typing.Dict[str, UsageMetric]
-    recent: typing.List[RecentCall]
+    window_days: int = pydantic.Field()
+    """
+    Length of the window in days.
+    """
+
+    since: str = pydantic.Field()
+    """
+    Start of the current window: midnight UTC on its oldest day.
+    """
+
+    orders: OrderUsage = pydantic.Field()
+    """
+    Placed orders and their API fees.
+    """
+
+    metrics: typing.Dict[str, DataUsageMetric] = pydantic.Field()
+    """
+    Data endpoint usage keyed by endpoint: `search` (`/search`), `product_search` (`/products/search`), `offers` (`/products/offers`), `details` (`/products/details`) and `wishlists` (`/products/wishlists`). `/agent/*` calls count toward the matching key.
+    """
+
+    recent: typing.List[RecentCall] = pydantic.Field()
+    """
+    Most recent data calls, newest first, up to `recent`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

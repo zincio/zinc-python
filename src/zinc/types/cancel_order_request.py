@@ -6,10 +6,11 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class UsageMetric(UniversalBaseModel):
-    total: int
-    prev_total: int
-    series: typing.List[int]
+class CancelOrderRequest(UniversalBaseModel):
+    reason: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why the customer is cancelling. For your records and Zinc's reporting; the retailer is not told.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
