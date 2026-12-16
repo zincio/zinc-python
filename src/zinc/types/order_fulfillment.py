@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .fulfillment_concession import FulfillmentConcession
 from .fulfillment_mode import FulfillmentMode
+from .instructions_outcome import InstructionsOutcome
 from .shipping_speed import ShippingSpeed
 
 
@@ -51,7 +52,16 @@ class OrderFulfillment(UniversalBaseModel):
     Preferred delivery speed. `fast_free`: the fastest free delivery option, never a slower free one (such as a no-rush option); on Amazon Business this is usually what standard delivery picks anyway. `fastest`: the fastest option even if it costs more (e.g. same-day for a fee); paid shipping counts toward `max_price`. When the fastest option would push the order over `max_price`, an Amazon Business order fails with `max_price_exceeded`; other orders take the fastest option that keeps the total within it. `consolidated`: as few shipments as possible, at the cost of later delivery, even for a single item. A preference, not a guarantee: when the preferred option isn't offered the order ships with the next best one instead of failing. Omit for the retailer's standard delivery. `handling_days_max` still applies. Applied to Amazon Business orders, Amazon orders placed with `retailer_credentials_id`, and orders on other retailers; ignored on other Amazon orders. `consolidated` is applied to Amazon Business orders only; other orders that apply this field get standard delivery.
     """
 
+    instructions: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Free-text checkout instructions, at most 250 characters, followed on a best-effort basis: e.g. a delivery time slot, leaving the package at the door or signing for it, and a courier note. Text in double quotes is typed exactly as written into the retailer's delivery instructions or order-note field. Instructions may only choose among the delivery and service options the checkout offers (a paid service such as haul-away counts toward `max_price`). An order is rejected with `instructions_out_of_scope` when they ask for anything another field controls (speed, substitutions, gift, sellers, price, address, items) or for promo codes, gift cards, loyalty, payment or account changes, or contacting the retailer, and when they contain invisible or control characters, links or email addresses, or chat or markup syntax (tags, role labels such as "system:", code fences). They never fail an order: what was done is reported in `fulfillment.instructions_outcome`. Not applied to Amazon Business orders.
+    """
+
     concessions: typing.Optional[typing.List[FulfillmentConcession]] = None
+    instructions_outcome: typing.Optional[InstructionsOutcome] = pydantic.Field(default=None)
+    """
+    What was done with `instructions`. Null when the order carried none, or until the order has been placed.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

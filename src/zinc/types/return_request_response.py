@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .return_request_item import ReturnRequestItem
 from .return_request_reason import ReturnRequestReason
 from .return_request_status import ReturnRequestStatus
+from .return_shipment_response import ReturnShipmentResponse
 
 
 class ReturnRequestResponse(UniversalBaseModel):
@@ -19,7 +20,16 @@ class ReturnRequestResponse(UniversalBaseModel):
     resolution_notes: typing.Optional[str] = None
     items: typing.Optional[typing.List[ReturnRequestItem]] = None
     label_urls: typing.Optional[typing.List[str]] = None
-    merchant_return_id: typing.Optional[str] = None
+    merchant_return_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Deprecated: the first shipment's `merchant_return_id`. A return can have several shipments; read `shipments` instead.
+    """
+
+    shipments: typing.Optional[typing.List[ReturnShipmentResponse]] = pydantic.Field(default=None)
+    """
+    One entry per package going back to the retailer, each with its own return ID, label and tracking. A return spanning several retailer orders has several; most have one. Empty until the return is filed.
+    """
+
     credited_amount: typing.Optional[int] = pydantic.Field(default=None)
     """
     Total wallet credit issued for this return, in cents. 0 until a credit is issued (and on returns resolved without one). Credits are append-only, so this is the running total across every credit and reversal on the return, not the last one.

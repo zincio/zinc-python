@@ -31,6 +31,8 @@ ErrorCode = typing.Union[
         "unsupported_country",
         "retailer_country_not_supported",
         "guest_checkout_not_supported",
+        "instructions_out_of_scope",
+        "instructions_not_available",
         "invalid_variant",
         "unsupported_product",
         "out_of_stock",

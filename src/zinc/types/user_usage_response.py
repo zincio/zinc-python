@@ -27,7 +27,7 @@ class UserUsageResponse(UniversalBaseModel):
 
     metrics: typing.Dict[str, DataUsageMetric] = pydantic.Field()
     """
-    Data endpoint usage keyed by endpoint: `search` (`/search`), `product_search` (`/products/search`), `offers` (`/products/offers`), `details` (`/products/details`) and `wishlists` (`/products/wishlists`). `/agent/*` calls count toward the matching key.
+    Data endpoint usage keyed by endpoint: `search` (`/search`), `product_search` (`/products/search`), `offers` (`/products/offers`) and `details` (`/products/details`). `/agent/*` calls count toward the matching key.
     """
 
     recent: typing.List[RecentCall] = pydantic.Field()

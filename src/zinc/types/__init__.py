@@ -17,6 +17,7 @@ if typing.TYPE_CHECKING:
     from .bulk_validate_response import BulkValidateResponse
     from .cancel_order_request import CancelOrderRequest
     from .cancellation_failure_reason import CancellationFailureReason
+    from .carrier import Carrier
     from .case_attachment import CaseAttachment
     from .case_list_response import CaseListResponse
     from .case_message_response import CaseMessageResponse
@@ -51,6 +52,8 @@ if typing.TYPE_CHECKING:
     from .fulfillment_mode import FulfillmentMode
     from .fulfillment_preferences import FulfillmentPreferences
     from .http_validation_error import HttpValidationError
+    from .instructions_outcome import InstructionsOutcome
+    from .instructions_outcome_status import InstructionsOutcomeStatus
     from .lifetime_stats_response import LifetimeStatsResponse
     from .lifetime_totals import LifetimeTotals
     from .lifetime_v1stats import LifetimeV1Stats
@@ -113,6 +116,7 @@ if typing.TYPE_CHECKING:
     from .return_request_response import ReturnRequestResponse
     from .return_request_status import ReturnRequestStatus
     from .return_request_summary import ReturnRequestSummary
+    from .return_shipment_response import ReturnShipmentResponse
     from .sandbox_claim_response import SandboxClaimResponse
     from .sandbox_claim_summary import SandboxClaimSummary
     from .sandbox_key_create import SandboxKeyCreate
@@ -161,6 +165,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BulkValidateResponse": ".bulk_validate_response",
     "CancelOrderRequest": ".cancel_order_request",
     "CancellationFailureReason": ".cancellation_failure_reason",
+    "Carrier": ".carrier",
     "CaseAttachment": ".case_attachment",
     "CaseListResponse": ".case_list_response",
     "CaseMessageResponse": ".case_message_response",
@@ -195,6 +200,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FulfillmentMode": ".fulfillment_mode",
     "FulfillmentPreferences": ".fulfillment_preferences",
     "HttpValidationError": ".http_validation_error",
+    "InstructionsOutcome": ".instructions_outcome",
+    "InstructionsOutcomeStatus": ".instructions_outcome_status",
     "LifetimeStatsResponse": ".lifetime_stats_response",
     "LifetimeTotals": ".lifetime_totals",
     "LifetimeV1Stats": ".lifetime_v1stats",
@@ -255,6 +262,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReturnRequestResponse": ".return_request_response",
     "ReturnRequestStatus": ".return_request_status",
     "ReturnRequestSummary": ".return_request_summary",
+    "ReturnShipmentResponse": ".return_shipment_response",
     "SandboxClaimResponse": ".sandbox_claim_response",
     "SandboxClaimSummary": ".sandbox_claim_summary",
     "SandboxKeyCreate": ".sandbox_key_create",
@@ -327,6 +335,7 @@ __all__ = [
     "BulkValidateResponse",
     "CancelOrderRequest",
     "CancellationFailureReason",
+    "Carrier",
     "CaseAttachment",
     "CaseListResponse",
     "CaseMessageResponse",
@@ -361,6 +370,8 @@ __all__ = [
     "FulfillmentMode",
     "FulfillmentPreferences",
     "HttpValidationError",
+    "InstructionsOutcome",
+    "InstructionsOutcomeStatus",
     "LifetimeStatsResponse",
     "LifetimeTotals",
     "LifetimeV1Stats",
@@ -421,6 +432,7 @@ __all__ = [
     "ReturnRequestResponse",
     "ReturnRequestStatus",
     "ReturnRequestSummary",
+    "ReturnShipmentResponse",
     "SandboxClaimResponse",
     "SandboxClaimSummary",
     "SandboxKeyCreate",
