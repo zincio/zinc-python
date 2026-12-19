@@ -20,8 +20,15 @@ class CoverageInfo(UniversalBaseModel):
     'open': listed retailers are not the limit.
     """
 
-    summary: str
-    platforms: typing.Optional[typing.List[CoveragePlatform]] = None
+    summary: str = pydantic.Field()
+    """
+    Plain-language explanation of which stores Zinc can buy from.
+    """
+
+    platforms: typing.Optional[typing.List[CoveragePlatform]] = pydantic.Field(default=None)
+    """
+    Storefront platforms Zinc supports beyond the listed retailers.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

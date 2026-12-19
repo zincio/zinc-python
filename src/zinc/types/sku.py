@@ -11,20 +11,56 @@ class Sku(UniversalBaseModel):
     A cross-retailer buyable listing. Pass `url` to /orders to buy it.
     """
 
-    url: str
-    retailer: str
+    url: str = pydantic.Field()
+    """
+    Product page URL. Send it as `products[].url` to `POST /orders`.
+    """
+
+    retailer: str = pydantic.Field()
+    """
+    Retailer selling the listing, e.g. `amazon` or `walmart`.
+    """
+
     product_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     The id to look this listing up by on /products/*: pass it with `retailer` to /products/{product_id} for live details, and to /products/{product_id}/offers (Amazon and Walmart) for live offers. ASIN on Amazon, item id on Walmart, listing id on Etsy, product handle on a Shopify store. Null when /products/* doesn't cover the retailer, or the listing's id isn't known.
     """
 
-    title: typing.Optional[str] = None
-    image: typing.Optional[str] = None
-    brand: typing.Optional[str] = None
-    price: typing.Optional[int] = None
-    stars: typing.Optional[float] = None
-    num_reviews: typing.Optional[int] = None
-    available: typing.Optional[bool] = None
+    title: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Product title.
+    """
+
+    image: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Product image URL.
+    """
+
+    brand: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Brand name, when reported.
+    """
+
+    price: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Price in cents. Null when unknown.
+    """
+
+    stars: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Average customer rating, out of 5.
+    """
+
+    num_reviews: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of customer reviews.
+    """
+
+    available: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the listing is in stock. Null when unknown.
+    """
+
     free_shipping: typing.Optional[bool] = pydantic.Field(default=None)
     """
     True when the retailer listing advertises free shipping; null when unknown (never false — providers only flag the free case).

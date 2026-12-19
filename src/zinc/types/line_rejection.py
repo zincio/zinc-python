@@ -11,12 +11,35 @@ class LineRejection(UniversalBaseModel):
     One order line the retailer rejected, as it reported it (BizAPI).
     """
 
-    url: typing.Optional[str] = None
-    product_id: typing.Optional[str] = None
-    requested_quantity: typing.Optional[int] = None
-    available_quantity: typing.Optional[int] = None
-    codes: typing.Optional[typing.List[str]] = None
-    messages: typing.Optional[typing.List[str]] = None
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Product page URL of the rejected line.
+    """
+
+    product_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The retailer's product identifier.
+    """
+
+    requested_quantity: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Units you asked for.
+    """
+
+    available_quantity: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Units the retailer will currently sell you, when it says. Can be 0.
+    """
+
+    codes: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    The retailer's own rejection codes.
+    """
+
+    messages: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    The retailer's own rejection messages.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

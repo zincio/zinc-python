@@ -19,13 +19,40 @@ class OrderJobResult(UniversalBaseModel):
     internal detail.
     """
 
-    success: typing.Optional[bool] = None
-    error: typing.Optional[str] = None
-    error_type: typing.Optional[str] = None
-    error_details: typing.Optional[ErrorDetails] = None
-    price_components: typing.Optional[OrderPriceComponents] = None
-    estimated_delivery: typing.Optional[str] = None
-    merchant_order_ids: typing.Optional[typing.List[typing.Dict[str, typing.Any]]] = None
+    success: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the order was placed.
+    """
+
+    error: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable failure message. Null on success.
+    """
+
+    error_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Error code for the failure, e.g. `product_out_of_stock`. Null on success.
+    """
+
+    error_details: typing.Optional[ErrorDetails] = pydantic.Field(default=None)
+    """
+    Structured detail about the failure, when available.
+    """
+
+    price_components: typing.Optional[OrderPriceComponents] = pydantic.Field(default=None)
+    """
+    What the retailer charged, broken down. Null until the total is known.
+    """
+
+    estimated_delivery: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Delivery estimate given when the order was placed. For the latest carrier estimate, use `tracking_numbers[].estimated_delivery_date`.
+    """
+
+    merchant_order_ids: typing.Optional[typing.List[typing.Dict[str, typing.Any]]] = pydantic.Field(default=None)
+    """
+    The retailer's order numbers, as objects with `merchant_order_id` and, when known, `merchant` and `placed_at`. For plain strings, use the order's top-level `merchant_order_ids`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

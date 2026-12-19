@@ -17,8 +17,15 @@ class CustomerNotificationStatus(UniversalBaseModel):
     sent yet (e.g. not shipped) or a send is still in flight.
     """
 
-    email: str
-    delivered: typing.Optional[bool] = None
+    email: str = pydantic.Field()
+    """
+    End-customer address the updates go to.
+    """
+
+    delivered: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True once an email reached the end-customer, false if one bounced or failed, null while none has been sent or a send is in progress.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

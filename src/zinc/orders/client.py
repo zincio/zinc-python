@@ -57,6 +57,7 @@ class OrdersClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         filename : typing.Optional[str]
             Original uploaded filename, for display.
@@ -107,10 +108,13 @@ class OrdersClient:
         Parameters
         ----------
         limit : typing.Optional[int]
+            Number of batches to return
 
         offset : typing.Optional[int]
+            Number of batches to skip
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -153,6 +157,7 @@ class OrdersClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         filename : typing.Optional[str]
             Original uploaded filename, for display.
@@ -202,8 +207,10 @@ class OrdersClient:
         Parameters
         ----------
         batch_id : str
+            Bulk-upload batch ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -242,8 +249,10 @@ class OrdersClient:
         Parameters
         ----------
         batch_id : str
+            Bulk-upload batch ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -349,6 +358,7 @@ class OrdersClient:
             Optional expansions. `tracking_events` embeds the full carrier checkpoint timeline (and latest status) on each tracking number; omitted by default to keep list payloads small.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -418,6 +428,7 @@ class OrdersClient:
         Parameters
         ----------
         products : typing.Sequence[OrderProduct]
+            Products to buy in this order. At least one.
 
         max_price : int
             Maximum price (in cents) allowed for an order before it is finalized.
@@ -426,6 +437,7 @@ class OrdersClient:
             Optional key (max 36 characters) that makes this request safe to retry after a timeout or dropped connection. Equivalent to the `idempotency_key` body field: send either one, or both with the same value. A header and body field that differ are rejected with 400 before anything is created or charged. Use a fresh unique value (e.g. a UUID) for each distinct order, and the same value when retrying that order. Keys never expire. Keys are scoped to your account. The first request with a key creates the order; a later request with the same key creates no second order and charges nothing, whatever its body says, and answers 409 `already_exists` with the original order's id in `error.details.order_id` — read it with GET /orders/{order_id}. `order_id` is absent when the two requests arrived concurrently, or when the key was already used for a different `payment.mode=card` basket; either way the key is spent, so use a new one for a new order. A `payment.mode=card` order whose payment page is still open answers with its original 402 instead.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         shipping_address : typing.Optional[Address]
             Where to ship. Required for wallet and Connect orders.
@@ -577,6 +589,7 @@ class OrdersClient:
             Filter to orders placed by one org teammate, matched as a case-insensitive substring of their email. Only ever narrows within the caller's organization; a solo user can only match their own address.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -659,8 +672,10 @@ class OrdersClient:
         Parameters
         ----------
         order_id : str
+            Order ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -702,8 +717,10 @@ class OrdersClient:
         Parameters
         ----------
         order_id : str
+            Order ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -750,8 +767,10 @@ class OrdersClient:
         Parameters
         ----------
         order_id : str
+            Order ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request : typing.Optional[CancelOrderRequest]
 
@@ -814,6 +833,7 @@ class AsyncOrdersClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         filename : typing.Optional[str]
             Original uploaded filename, for display.
@@ -872,10 +892,13 @@ class AsyncOrdersClient:
         Parameters
         ----------
         limit : typing.Optional[int]
+            Number of batches to return
 
         offset : typing.Optional[int]
+            Number of batches to skip
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -926,6 +949,7 @@ class AsyncOrdersClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         filename : typing.Optional[str]
             Original uploaded filename, for display.
@@ -983,8 +1007,10 @@ class AsyncOrdersClient:
         Parameters
         ----------
         batch_id : str
+            Bulk-upload batch ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1031,8 +1057,10 @@ class AsyncOrdersClient:
         Parameters
         ----------
         batch_id : str
+            Bulk-upload batch ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1146,6 +1174,7 @@ class AsyncOrdersClient:
             Optional expansions. `tracking_events` embeds the full carrier checkpoint timeline (and latest status) on each tracking number; omitted by default to keep list payloads small.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1223,6 +1252,7 @@ class AsyncOrdersClient:
         Parameters
         ----------
         products : typing.Sequence[OrderProduct]
+            Products to buy in this order. At least one.
 
         max_price : int
             Maximum price (in cents) allowed for an order before it is finalized.
@@ -1231,6 +1261,7 @@ class AsyncOrdersClient:
             Optional key (max 36 characters) that makes this request safe to retry after a timeout or dropped connection. Equivalent to the `idempotency_key` body field: send either one, or both with the same value. A header and body field that differ are rejected with 400 before anything is created or charged. Use a fresh unique value (e.g. a UUID) for each distinct order, and the same value when retrying that order. Keys never expire. Keys are scoped to your account. The first request with a key creates the order; a later request with the same key creates no second order and charges nothing, whatever its body says, and answers 409 `already_exists` with the original order's id in `error.details.order_id` — read it with GET /orders/{order_id}. `order_id` is absent when the two requests arrived concurrently, or when the key was already used for a different `payment.mode=card` basket; either way the key is spent, so use a new one for a new order. A `payment.mode=card` order whose payment page is still open answers with its original 402 instead.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         shipping_address : typing.Optional[Address]
             Where to ship. Required for wallet and Connect orders.
@@ -1390,6 +1421,7 @@ class AsyncOrdersClient:
             Filter to orders placed by one org teammate, matched as a case-insensitive substring of their email. Only ever narrows within the caller's organization; a solo user can only match their own address.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1488,8 +1520,10 @@ class AsyncOrdersClient:
         Parameters
         ----------
         order_id : str
+            Order ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1541,8 +1575,10 @@ class AsyncOrdersClient:
         Parameters
         ----------
         order_id : str
+            Order ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1597,8 +1633,10 @@ class AsyncOrdersClient:
         Parameters
         ----------
         order_id : str
+            Order ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request : typing.Optional[CancelOrderRequest]
 

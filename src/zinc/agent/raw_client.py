@@ -85,8 +85,10 @@ class RawAgentClient:
         Parameters
         ----------
         products : typing.Sequence[OrderProduct]
+            Products to buy in this order. At least one.
 
         shipping_address : Address
+            Where to ship the order.
 
         max_price : int
             Maximum price (in cents) allowed for an order before it is finalized.
@@ -95,6 +97,7 @@ class RawAgentClient:
             Restrict the 402 to a single payment method (e.g. 'stripe', 'tempo', or 'x402'). Omit to advertise every configured method. Use this when your client can satisfy only one rail — it avoids returning multiple WWW-Authenticate challenges, which many HTTP clients mishandle.
 
         authorization : typing.Optional[str]
+            Payment credential answering the 402 challenge. Omit it on the first request.
 
         test_mode : typing.Optional[str]
             Set to 'true' for test mode: the 402 offers testnet rails only (Tempo testnet, Base Sepolia, Solana devnet), and the order is simulated in the sandbox — no real funds, no retailer order. The X-Api-Key returned is a zn_test_ key.
@@ -754,8 +757,10 @@ class AsyncRawAgentClient:
         Parameters
         ----------
         products : typing.Sequence[OrderProduct]
+            Products to buy in this order. At least one.
 
         shipping_address : Address
+            Where to ship the order.
 
         max_price : int
             Maximum price (in cents) allowed for an order before it is finalized.
@@ -764,6 +769,7 @@ class AsyncRawAgentClient:
             Restrict the 402 to a single payment method (e.g. 'stripe', 'tempo', or 'x402'). Omit to advertise every configured method. Use this when your client can satisfy only one rail — it avoids returning multiple WWW-Authenticate challenges, which many HTTP clients mishandle.
 
         authorization : typing.Optional[str]
+            Payment credential answering the 402 challenge. Omit it on the first request.
 
         test_mode : typing.Optional[str]
             Set to 'true' for test mode: the 402 offers testnet rails only (Tempo testnet, Base Sepolia, Solana devnet), and the order is simulated in the sandbox — no real funds, no retailer order. The X-Api-Key returned is a zn_test_ key.

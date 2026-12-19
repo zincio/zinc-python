@@ -7,15 +7,30 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class WishlistProduct(UniversalBaseModel):
-    product_id: str
+    product_id: str = pydantic.Field()
+    """
+    Amazon product identifier (ASIN).
+    """
+
     buy_box_price: typing.Optional[int] = pydantic.Field(default=None)
     """
     Price in cents, as shown on the list.
     """
 
-    available: typing.Optional[bool] = None
-    quantity_purchased: typing.Optional[int] = None
-    quantity_requested: typing.Optional[int] = None
+    available: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the product is available. Null when unknown.
+    """
+
+    quantity_purchased: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    How many have already been bought for the list owner.
+    """
+
+    quantity_requested: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    How many the list owner asked for.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

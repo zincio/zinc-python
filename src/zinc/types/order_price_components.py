@@ -17,9 +17,21 @@ class OrderPriceComponents(UniversalBaseModel):
     fields without revalidating the raw payload.
     """
 
-    subtotal: typing.Optional[int] = None
-    tax: typing.Optional[int] = None
-    shipping: typing.Optional[int] = None
+    subtotal: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Item total before tax, shipping, fees and discounts.
+    """
+
+    tax: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Tax charged by the retailer.
+    """
+
+    shipping: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Shipping charged by the retailer.
+    """
+
     discount: typing.Optional[int] = pydantic.Field(default=None)
     """
     Promotion/free-shipping discount applied by the retailer, as a positive magnitude subtracted from the total. A nonzero `shipping` paired with an equal `discount` means shipping was itemized but waived — the total correctly excludes it.
@@ -40,8 +52,16 @@ class OrderPriceComponents(UniversalBaseModel):
     `total` converted to `payment_currency`, the currency actually charged. On an order billed in USD from a non-USD `currency`, this is the USD amount charged, including the FX markup; `total` stays in the retailer's currency. Equal to `total` when no conversion was charged.
     """
 
-    currency: typing.Optional[str] = None
-    payment_currency: typing.Optional[str] = None
+    currency: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Currency of `total` and its parts, e.g. `USD`.
+    """
+
+    payment_currency: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Currency actually charged; applies to `converted_payment_total`.
+    """
+
     cart_items: typing.Optional[typing.List[OrderCartItem]] = pydantic.Field(default=None)
     """
     Per-product rows making up `subtotal`. Distinct from `line_items`, which carries order-level adjustments (discounts, fees) and shares no fields with these — a discount is never a cart row. Null when the retailer's checkout page did not expose readable line items, so handle both `null` and `[]`. Individual fields may also be null on a row we could only partly read. Best-effort: `sum(line_total)` normally equals `subtotal`, but that is not guaranteed and must not be used as a billing input — the charge is always driven by `total`.

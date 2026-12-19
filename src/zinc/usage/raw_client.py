@@ -45,6 +45,7 @@ class RawUsageClient:
             How many recent calls to return.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -128,6 +129,7 @@ class AsyncRawUsageClient:
             How many recent calls to return.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

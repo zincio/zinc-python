@@ -14,17 +14,60 @@ class BulkBatchResponse(UniversalBaseModel):
     A bulk-upload batch and (on the detail endpoint) its per-row results.
     """
 
-    id: str
-    filename: typing.Optional[str] = None
-    status: BulkBatchStatus
-    row_count: int
-    placed_count: int
-    failed_count: int
-    notify_on_complete: typing.Optional[bool] = None
-    notified_at: typing.Optional[dt.datetime] = None
-    created_at: dt.datetime
-    updated_at: dt.datetime
-    rows: typing.Optional[typing.List[BulkRowResult]] = None
+    id: str = pydantic.Field()
+    """
+    Batch ID. Use it with `GET /orders/bulk/{batch_id}`.
+    """
+
+    filename: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the uploaded file, if one was sent.
+    """
+
+    status: BulkBatchStatus = pydantic.Field()
+    """
+    `pending`: accepted, no rows placed yet. `processing`: rows are being placed. `completed`: every row has been processed, whether it was placed or failed. `failed`: the batch stopped before finishing every row.
+    """
+
+    row_count: int = pydantic.Field()
+    """
+    Number of rows in the upload.
+    """
+
+    placed_count: int = pydantic.Field()
+    """
+    Rows that became orders.
+    """
+
+    failed_count: int = pydantic.Field()
+    """
+    Rows that could not be turned into an order.
+    """
+
+    notify_on_complete: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether you asked to be emailed once every order in the batch is finished.
+    """
+
+    notified_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When that email was sent (UTC). Null until then.
+    """
+
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the batch was created (UTC).
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When the batch was last updated (UTC).
+    """
+
+    rows: typing.Optional[typing.List[BulkRowResult]] = pydantic.Field(default=None)
+    """
+    Result for each row.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

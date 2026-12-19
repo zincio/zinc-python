@@ -17,8 +17,16 @@ class Address(UniversalBaseModel):
     everything downstream can rely on seeing alpha-2.
     """
 
-    first_name: str
-    last_name: str
+    first_name: str = pydantic.Field()
+    """
+    Recipient's first name.
+    """
+
+    last_name: str = pydantic.Field()
+    """
+    Recipient's last name.
+    """
+
     address_line1: str = pydantic.Field()
     """
     Street address. At most 60 characters — retailers reject a longer line outright rather than truncating it.
@@ -29,14 +37,26 @@ class Address(UniversalBaseModel):
     Apartment, suite, unit, etc. At most 60 characters — retailers reject a longer line outright rather than truncating it.
     """
 
-    city: str
-    state: typing.Optional[str] = None
+    city: str = pydantic.Field()
+    """
+    City or town.
+    """
+
+    state: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    State, province or region. US and Canadian values are normalized to the 2-letter code, so `New York` becomes `NY`. Optional for countries that have none.
+    """
+
     postal_code: str = pydantic.Field()
     """
     Postal code. For a US address this must be a ZIP: 5 digits, optionally +4 (e.g. '98632' or '27517-8761').
     """
 
-    phone_number: str
+    phone_number: str = pydantic.Field()
+    """
+    Recipient's phone number. Must be a valid number; include the country code (e.g. `+14155550123`) when it isn't from the address's `country`.
+    """
+
     country: typing.Optional[str] = pydantic.Field(default=None)
     """
     Country as an ISO 3166-1 alpha-2 code (e.g. 'US', 'CA', 'GB', 'DE'). Case-insensitive. Longer spellings such as 'USA' or 'United States' are rejected — the error names the code to use.

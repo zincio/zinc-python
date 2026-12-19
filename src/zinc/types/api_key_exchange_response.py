@@ -14,12 +14,36 @@ class ApiKeyExchangeResponse(UniversalBaseModel):
     The issued key, plus what the agent needs to act on it right away.
     """
 
-    id: str
-    key: str
-    name: typing.Optional[str] = None
-    is_active: bool
-    is_test: bool
-    created_at: dt.datetime
+    id: str = pydantic.Field()
+    """
+    API key ID.
+    """
+
+    key: str = pydantic.Field()
+    """
+    The API key itself. Keep it secret.
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The label you gave the key, if any.
+    """
+
+    is_active: bool = pydantic.Field()
+    """
+    Whether the key can be used.
+    """
+
+    is_test: bool = pydantic.Field()
+    """
+    True for a test key, whose requests go to the sandbox.
+    """
+
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the key was created (UTC).
+    """
+
     wallet_balance_cents: int = pydantic.Field()
     """
     Spendable wallet balance of the account the key belongs to.
@@ -35,7 +59,10 @@ class ApiKeyExchangeResponse(UniversalBaseModel):
     Wallet credit granted alongside this key, if the account earned one, with a few items it is known to cover.
     """
 
-    api_key: typing.Optional[str] = None
+    api_key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Same value as `key`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

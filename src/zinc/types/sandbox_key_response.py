@@ -24,8 +24,16 @@ class SandboxKeyResponse(UniversalBaseModel):
     Same value as `api_key`; every key response carries both names.
     """
 
-    expires_policy: str
-    quickstart_url: str
+    expires_policy: str = pydantic.Field()
+    """
+    When the key expires, in plain language.
+    """
+
+    quickstart_url: str = pydantic.Field()
+    """
+    Link to the sandbox quickstart.
+    """
+
     example_order: typing.Dict[str, typing.Any] = pydantic.Field()
     """
     A complete valid body for POST /orders — try it as-is.

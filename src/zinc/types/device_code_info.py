@@ -12,8 +12,16 @@ class DeviceCodeInfo(UniversalBaseModel):
     only what the agent chose to say about itself.
     """
 
-    user_code: str
-    name: str
+    user_code: str = pydantic.Field()
+    """
+    The code shown to the person approving the sign-in.
+    """
+
+    name: str = pydantic.Field()
+    """
+    Name the agent or device gave itself.
+    """
+
     source: str = pydantic.Field()
     """
     Runtime guessed from the requesting User-Agent (claude-code, codex, curl, …).

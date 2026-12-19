@@ -22,7 +22,10 @@ class GetProductOffersProductsProductIdOffersGetResponseOffersItemShippingOption
 
     delivery_days: typing.Optional[
         GetProductOffersProductsProductIdOffersGetResponseOffersItemShippingOptionsItemDeliveryDays
-    ] = None
+    ] = pydantic.Field(default=None)
+    """
+    How long delivery takes, in days.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

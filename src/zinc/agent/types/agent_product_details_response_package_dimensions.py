@@ -13,8 +13,15 @@ class AgentProductDetailsResponsePackageDimensions(UniversalBaseModel):
     Amazon only. Shipping weight and package size.
     """
 
-    weight: typing.Optional[AgentProductDetailsResponsePackageDimensionsWeight] = None
-    size: typing.Optional[AgentProductDetailsResponsePackageDimensionsSize] = None
+    weight: typing.Optional[AgentProductDetailsResponsePackageDimensionsWeight] = pydantic.Field(default=None)
+    """
+    Shipping weight.
+    """
+
+    size: typing.Optional[AgentProductDetailsResponsePackageDimensionsSize] = pydantic.Field(default=None)
+    """
+    Package size.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

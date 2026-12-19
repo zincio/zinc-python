@@ -12,9 +12,21 @@ class SearchResponse(UniversalBaseModel):
     Response from the cross-retailer search endpoint.
     """
 
-    status: str
-    query: str
-    results: typing.Optional[typing.List[Sku]] = None
+    status: str = pydantic.Field()
+    """
+    Status of the search, e.g. `completed`.
+    """
+
+    query: str = pydantic.Field()
+    """
+    The search text you sent.
+    """
+
+    results: typing.Optional[typing.List[Sku]] = pydantic.Field(default=None)
+    """
+    Matching listings.
+    """
+
     excluded_by_price: typing.Optional[int] = pydantic.Field(default=None)
     """
     How many orderable results the min_price/max_price clamp removed; null when no clamp was set.

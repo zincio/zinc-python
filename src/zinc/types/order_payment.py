@@ -17,7 +17,11 @@ class OrderPayment(UniversalBaseModel):
     approve the spend in Link; the wallet is charged the API fee only.
     """
 
-    mode: typing.Optional[OrderPaymentMode] = None
+    mode: typing.Optional[OrderPaymentMode] = pydantic.Field(default=None)
+    """
+    How the order is paid for. `wallet`: your prepaid wallet. `connect`: your end-customer's saved card, through Stripe Connect. `link`: a one-time card from your connected Link wallet.
+    """
+
     payment_method: typing.Optional[str] = pydantic.Field(default=None)
     """
     Connect mode: the end-customer's vaulted payment-method id on the connected account. Required for connect mode. Link mode: which card in your Link wallet pays (from GET /users/link-wallet/payment-methods); omitted, your default Link card.

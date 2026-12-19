@@ -20,9 +20,21 @@ class TrackingNumberResponse(UniversalBaseModel):
     when ``include=tracking_events`` is requested.
     """
 
-    id: str
-    carrier: str
-    tracking_number: str
+    id: str = pydantic.Field()
+    """
+    Tracking record ID.
+    """
+
+    carrier: str = pydantic.Field()
+    """
+    Shipping carrier, e.g. `ups`.
+    """
+
+    tracking_number: str = pydantic.Field()
+    """
+    The carrier's tracking number.
+    """
+
     zinc_tracking_number: typing.Optional[str] = pydantic.Field(default=None)
     """
     Zinc-issued tracking number under pseudo-carrier ZNLOGIC (format ZPY…YQ). Carrier-independent alias for this shipment; assigned once and never changes, even if the carrier tracking is corrected.
@@ -63,7 +75,10 @@ class TrackingNumberResponse(UniversalBaseModel):
     Confidence of `order_item_ids`: `exact` means the package cannot carry anything else; `inferred` means at least one entry is a best-effort guess. Null when `order_item_ids` is null.
     """
 
-    created_at: dt.datetime
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When Zinc recorded this tracking number (UTC).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -11,9 +11,21 @@ class StarterPick(UniversalBaseModel):
     One thing the starter credit is known to cover, with an orderable URL.
     """
 
-    title: str
-    url: str
-    retailer: str
+    title: str = pydantic.Field()
+    """
+    Product title.
+    """
+
+    url: str = pydantic.Field()
+    """
+    Product page URL. Send it as `products[].url` to `POST /orders`.
+    """
+
+    retailer: str = pydantic.Field()
+    """
+    Retailer selling the product.
+    """
+
     price_cents: typing.Optional[int] = pydantic.Field(default=None)
     """
     Retailer list price when the pick was last verified; null when not yet checked.

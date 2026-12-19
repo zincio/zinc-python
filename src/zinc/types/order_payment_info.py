@@ -19,23 +19,50 @@ class OrderPaymentInfo(UniversalBaseModel):
     ``captured_cents``; the difference to ``authorized_cents`` is released.
     """
 
-    mode: typing.Optional[OrderPaymentInfoMode] = None
+    mode: typing.Optional[OrderPaymentInfoMode] = pydantic.Field(default=None)
+    """
+    Always `card`.
+    """
+
     state: str = pydantic.Field()
     """
     authorized | captured | released | refunded | …
     """
 
-    authorized_cents: int
-    fee_cents: int
+    authorized_cents: int = pydantic.Field()
+    """
+    Amount held on the card when the order was created.
+    """
+
+    fee_cents: int = pydantic.Field()
+    """
+    Zinc's API fee for the order.
+    """
+
     stripe_fee_cents: typing.Optional[int] = pydantic.Field(default=None)
     """
     Card-processing fee grossed into the amount above, the same way a wallet top-up and a Connect charge gross it in.
     """
 
-    captured_cents: typing.Optional[int] = None
-    payment_method: typing.Optional[str] = None
-    payment_intent_id: typing.Optional[str] = None
-    simulated: typing.Optional[bool] = None
+    captured_cents: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Amount actually charged to the card. Null until the order is placed.
+    """
+
+    payment_method: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Stripe payment method ID (`pm_…`) of the card.
+    """
+
+    payment_intent_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Stripe PaymentIntent ID (`pi_…`) for the hold.
+    """
+
+    simulated: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True for test-mode orders that never reached Stripe.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

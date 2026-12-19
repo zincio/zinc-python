@@ -15,11 +15,30 @@ class FieldError(UniversalBaseModel):
     can show "state should be 'NY', got 'New York'" instead of a bare count.
     """
 
-    field: str
-    code: str
-    message: typing.Optional[str] = None
-    received: typing.Optional[typing.Any] = None
-    expected: typing.Optional[str] = None
+    field: str = pydantic.Field()
+    """
+    Dotted path to the field, e.g. `shipping_address.state`.
+    """
+
+    code: str = pydantic.Field()
+    """
+    Error code, e.g. `invalid_state_code`.
+    """
+
+    message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why the value was rejected.
+    """
+
+    received: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    The value that was rejected.
+    """
+
+    expected: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Suggested correction, when known.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

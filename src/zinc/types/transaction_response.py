@@ -17,18 +17,66 @@ class TransactionResponse(UniversalBaseModel):
     Only completed rows affect ``balance``.
     """
 
-    id: str
-    wallet_id: str
-    amount: int
-    type: str
-    status: TransactionStatus
-    stripe_payment_intent_id: typing.Optional[str] = None
-    description: typing.Optional[str] = None
-    meta: typing.Dict[str, typing.Any]
-    created_at: dt.datetime
-    updated_at: dt.datetime
-    created_by: typing.Optional[str] = None
-    paid_by: typing.Optional[str] = None
+    id: str = pydantic.Field()
+    """
+    Transaction ID.
+    """
+
+    wallet_id: str = pydantic.Field()
+    """
+    The wallet this transaction belongs to.
+    """
+
+    amount: int = pydantic.Field()
+    """
+    Amount in cents.
+    """
+
+    type: str = pydantic.Field()
+    """
+    What the transaction is, e.g. `deposit`, `charge`, `fee` or `refund`.
+    """
+
+    status: TransactionStatus = pydantic.Field()
+    """
+    `pending`, `completed`, `failed` or `cancelled`. Only completed transactions count toward your balance.
+    """
+
+    stripe_payment_intent_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Stripe PaymentIntent ID (`pi_…`) behind the transaction, if any.
+    """
+
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable description, if any.
+    """
+
+    meta: typing.Dict[str, typing.Any] = pydantic.Field()
+    """
+    Extra data about the transaction. Contents vary by `type`.
+    """
+
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the transaction was created (UTC).
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When the transaction was last updated (UTC).
+    """
+
+    created_by: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Email of the team member whose wallet this is. Only set when you are viewing your team's history.
+    """
+
+    paid_by: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Email of the teammate who paid this deposit into someone else's wallet, also set on its refund or lost dispute. Null otherwise.
+    """
+
     payment_type: typing.Optional[str] = pydantic.Field(default=None)
     """
     How a deposit was paid: `card`, `us_bank_account` (bank debit, 3-5 business days), `wire`, `customer_balance` (bank transfer), `link`, … Treat unknown values as opaque. Null on non-deposit rows.

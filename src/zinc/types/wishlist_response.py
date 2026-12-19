@@ -12,11 +12,30 @@ class WishlistResponse(UniversalBaseModel):
     An Amazon wishlist or gift list, as scraped from its public page.
     """
 
-    retailer: str
-    url: typing.Optional[str] = None
-    wishlist_title: typing.Optional[str] = None
-    wishlist_description: typing.Optional[str] = None
-    products: typing.Optional[typing.List[WishlistProduct]] = None
+    retailer: str = pydantic.Field()
+    """
+    The retailer hosting the list.
+    """
+
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    URL of the list.
+    """
+
+    wishlist_title: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Title of the list.
+    """
+
+    wishlist_description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The list owner's description, if any.
+    """
+
+    products: typing.Optional[typing.List[WishlistProduct]] = pydantic.Field(default=None)
+    """
+    The products on the list.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

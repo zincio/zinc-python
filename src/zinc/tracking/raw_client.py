@@ -28,6 +28,7 @@ class RawTrackingClient:
         Parameters
         ----------
         order_id : str
+            Order ID.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -86,6 +87,7 @@ class AsyncRawTrackingClient:
         Parameters
         ----------
         order_id : str
+            Order ID.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

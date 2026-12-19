@@ -24,20 +24,76 @@ class OrderResponse(UniversalBaseModel):
     Response model for order data.
     """
 
-    id: str
-    status: OrderStatus
-    max_price: int
-    attempts: int
-    items: typing.List[OrderItemResponse]
-    shipping_address: typing.Dict[str, typing.Any]
-    metadata: typing.Optional[typing.Dict[str, typing.Any]] = None
-    po_number: typing.Optional[str] = None
-    handling_days_max: typing.Optional[int] = None
-    is_gift: typing.Optional[bool] = None
-    gift_message: typing.Optional[str] = None
-    retailer_credentials_id: typing.Optional[str] = None
-    retailer_credentials_uuid: typing.Optional[str] = None
-    buying_account: typing.Optional[OrderBuyingAccount] = None
+    id: str = pydantic.Field()
+    """
+    Order ID.
+    """
+
+    status: OrderStatus = pydantic.Field()
+    """
+    `pending`: queued. `in_progress`: being placed at the retailer. `order_placed`: the retailer accepted it. `order_failed`: it could not be placed; see `job_result`. `cancelled`: cancelled at your request. `cancelled_by_retailer`: the retailer cancelled it.
+    """
+
+    max_price: int = pydantic.Field()
+    """
+    The most this order may cost, in cents, as set when you created it.
+    """
+
+    attempts: int = pydantic.Field()
+    """
+    How many times Zinc has started placing this order, including retries.
+    """
+
+    items: typing.List[OrderItemResponse] = pydantic.Field()
+    """
+    The products in this order, each with its own status.
+    """
+
+    shipping_address: typing.Dict[str, typing.Any] = pydantic.Field()
+    """
+    Where the order ships. Same fields as the address you sent.
+    """
+
+    metadata: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    The key-value pairs you attached when creating the order.
+    """
+
+    po_number: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Your purchase order number, if you sent one.
+    """
+
+    handling_days_max: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Your ceiling on a seller's shipping and handling days. Null means no limit.
+    """
+
+    is_gift: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the order was marked as a gift.
+    """
+
+    gift_message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The gift note you sent, if any.
+    """
+
+    retailer_credentials_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Short ID (`zn_acct_…`) of your own saved retailer account the order was placed on. Null when it was placed on a Zinc account.
+    """
+
+    retailer_credentials_uuid: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Internal ID of the retailer account. Zinc staff only; null for everyone else.
+    """
+
+    buying_account: typing.Optional[OrderBuyingAccount] = pydantic.Field(default=None)
+    """
+    The retailer login the order was placed from. Zinc staff only; null for everyone else.
+    """
+
     job_result: typing.Optional[OrderJobResult] = pydantic.Field(default=None)
     """
     Fulfillment result and price breakdown for a completed or failed order; null while processing.
@@ -48,10 +104,26 @@ class OrderResponse(UniversalBaseModel):
     The retailer's own order number(s) for this order (e.g. an Amazon `113-…` ID), as recorded when it was placed. Empty while processing, or if the order never reached the retailer.
     """
 
-    tracking_numbers: typing.Optional[typing.List[TrackingNumberResponse]] = None
-    created_by: typing.Optional[str] = None
-    user_id: typing.Optional[int] = None
-    returns: typing.Optional[typing.List[ReturnRequestSummary]] = None
+    tracking_numbers: typing.Optional[typing.List[TrackingNumberResponse]] = pydantic.Field(default=None)
+    """
+    One entry per package. Empty until the retailer or carrier provides tracking.
+    """
+
+    created_by: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Email of the team member who placed the order. Only set when listing orders across an organization.
+    """
+
+    user_id: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Internal user ID. Zinc staff only; null for everyone else.
+    """
+
+    returns: typing.Optional[typing.List[ReturnRequestSummary]] = pydantic.Field(default=None)
+    """
+    Returns opened on this order.
+    """
+
     cases: typing.Optional[typing.List[CaseSummary]] = pydantic.Field(default=None)
     """
     Support cases on this order, newest first. See `/cases`.
@@ -97,8 +169,15 @@ class OrderResponse(UniversalBaseModel):
     The latest request to cancel this order after it was placed, if any.
     """
 
-    created_at: dt.datetime
-    updated_at: dt.datetime
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the order was created (UTC).
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When the order was last updated (UTC).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

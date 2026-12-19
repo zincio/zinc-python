@@ -12,8 +12,15 @@ class TransactionListResponse(UniversalBaseModel):
     Response model for listing transactions.
     """
 
-    transactions: typing.List[TransactionResponse]
-    total: int
+    transactions: typing.List[TransactionResponse] = pydantic.Field()
+    """
+    The transactions on this page, newest first.
+    """
+
+    total: int = pydantic.Field()
+    """
+    Total number of transactions matching your filters, across all pages.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

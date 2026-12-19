@@ -129,8 +129,10 @@ class RawSandboxClient:
         Parameters
         ----------
         token : str
+            The claim token from the claim URL.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -213,6 +215,7 @@ class RawSandboxClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -396,8 +399,10 @@ class AsyncRawSandboxClient:
         Parameters
         ----------
         token : str
+            The claim token from the claim URL.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -480,6 +485,7 @@ class AsyncRawSandboxClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

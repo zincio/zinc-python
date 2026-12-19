@@ -14,13 +14,21 @@ class OrderCartItem(UniversalBaseModel):
     fulfillment output that may be partial. All amounts are in cents.
     """
 
-    name: typing.Optional[str] = None
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Product name as the retailer shows it.
+    """
+
     product_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Retailer product identifier (Amazon ASIN, Walmart item number, SKU) when one is visible on the page. Often absent — do not rely on it to join rows back to the requested products.
     """
 
-    quantity: typing.Optional[int] = None
+    quantity: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of units in this row.
+    """
+
     unit_price: typing.Optional[int] = pydantic.Field(default=None)
     """
     Price per unit.

@@ -53,6 +53,7 @@ class ManagedAccountsClient:
             Partial match on email or retailer
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -103,10 +104,13 @@ class ManagedAccountsClient:
         Parameters
         ----------
         email : str
+            Login email for the retailer account.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         password : typing.Optional[str]
+            Login password for the retailer account. Never returned.
 
         retailer : typing.Optional[str]
             Retailer name (e.g., 'amazon'). If null, applies as default credentials.
@@ -118,6 +122,7 @@ class ManagedAccountsClient:
             Full number of the account's payment card, for retailers that ask to re-enter it at checkout (encrypted at rest, never returned).
 
         retailer_config : typing.Optional[typing.Dict[str, typing.Any]]
+            Retailer-specific settings for the account.
 
         account_type : typing.Optional[CredentialAccountType]
             `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
@@ -175,16 +180,22 @@ class ManagedAccountsClient:
         Parameters
         ----------
         short_id : str
+            Short ID of the saved account (`zn_acct_…`).
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         email : typing.Optional[str]
+            New login email. Omit to keep the current one.
 
         password : typing.Optional[str]
+            New login password. Omit to keep the current one.
 
         retailer : typing.Optional[str]
+            New retailer, e.g. `amazon`. Omit to keep the current one.
 
         totp_secret : typing.Optional[str]
+            New two-factor (TOTP) secret. Omit to keep the current one.
 
         card_number : typing.Optional[str]
             Full payment card number (encrypted at rest, never returned). Omit or null to keep the stored number; an empty string removes it.
@@ -242,8 +253,10 @@ class ManagedAccountsClient:
         Parameters
         ----------
         short_id : str
+            Short ID of the saved account (`zn_acct_…`).
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -309,6 +322,7 @@ class AsyncManagedAccountsClient:
             Partial match on email or retailer
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -367,10 +381,13 @@ class AsyncManagedAccountsClient:
         Parameters
         ----------
         email : str
+            Login email for the retailer account.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         password : typing.Optional[str]
+            Login password for the retailer account. Never returned.
 
         retailer : typing.Optional[str]
             Retailer name (e.g., 'amazon'). If null, applies as default credentials.
@@ -382,6 +399,7 @@ class AsyncManagedAccountsClient:
             Full number of the account's payment card, for retailers that ask to re-enter it at checkout (encrypted at rest, never returned).
 
         retailer_config : typing.Optional[typing.Dict[str, typing.Any]]
+            Retailer-specific settings for the account.
 
         account_type : typing.Optional[CredentialAccountType]
             `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
@@ -447,16 +465,22 @@ class AsyncManagedAccountsClient:
         Parameters
         ----------
         short_id : str
+            Short ID of the saved account (`zn_acct_…`).
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         email : typing.Optional[str]
+            New login email. Omit to keep the current one.
 
         password : typing.Optional[str]
+            New login password. Omit to keep the current one.
 
         retailer : typing.Optional[str]
+            New retailer, e.g. `amazon`. Omit to keep the current one.
 
         totp_secret : typing.Optional[str]
+            New two-factor (TOTP) secret. Omit to keep the current one.
 
         card_number : typing.Optional[str]
             Full payment card number (encrypted at rest, never returned). Omit or null to keep the stored number; an empty string removes it.
@@ -522,8 +546,10 @@ class AsyncManagedAccountsClient:
         Parameters
         ----------
         short_id : str
+            Short ID of the saved account (`zn_acct_…`).
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

@@ -12,8 +12,15 @@ class RetailerCredentialsListResponse(UniversalBaseModel):
     Response model for list of retailer credentials.
     """
 
-    credentials: typing.List[RetailerCredentialsResponse]
-    total: int
+    credentials: typing.List[RetailerCredentialsResponse] = pydantic.Field()
+    """
+    Your saved retailer accounts.
+    """
+
+    total: int = pydantic.Field()
+    """
+    Total number of saved accounts, across all pages.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

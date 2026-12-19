@@ -13,8 +13,16 @@ class PublicRetailerListResponse(UniversalBaseModel):
     Public supported-retailer catalog.
     """
 
-    retailers: typing.List[PublicRetailer]
-    total: int
+    retailers: typing.List[PublicRetailer] = pydantic.Field()
+    """
+    The retailers on this page.
+    """
+
+    total: int = pydantic.Field()
+    """
+    Total number of retailers, across all pages.
+    """
+
     coverage: typing.Optional[CoverageInfo] = pydantic.Field(default=None)
     """
     States that the list is the curated set, not the limit of what Zinc can buy from. Additive; existing fields are unchanged.

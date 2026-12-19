@@ -17,8 +17,19 @@ class GetProductDetailsProductsProductIdGetResponsePackageDimensions(UniversalBa
     Amazon only. Shipping weight and package size.
     """
 
-    weight: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsWeight] = None
-    size: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsSize] = None
+    weight: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsWeight] = pydantic.Field(
+        default=None
+    )
+    """
+    Shipping weight.
+    """
+
+    size: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsSize] = pydantic.Field(
+        default=None
+    )
+    """
+    Package size.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

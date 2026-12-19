@@ -15,8 +15,15 @@ class RetailerCheckEvidence(UniversalBaseModel):
     competitive signal.
     """
 
-    orders_placed: bool
-    last_order_at: typing.Optional[dt.date] = None
+    orders_placed: bool = pydantic.Field()
+    """
+    Whether Zinc has placed an order at this store.
+    """
+
+    last_order_at: typing.Optional[dt.date] = pydantic.Field(default=None)
+    """
+    Date of the most recent order there, if any.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

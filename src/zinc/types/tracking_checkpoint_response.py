@@ -28,10 +28,26 @@ class TrackingCheckpointResponse(UniversalBaseModel):
     Carrier-provided description of the scan.
     """
 
-    city: typing.Optional[str] = None
-    state: typing.Optional[str] = None
-    country: typing.Optional[str] = None
-    zip: typing.Optional[str] = None
+    city: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    City of the scan, when reported.
+    """
+
+    state: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    State or region of the scan, when reported.
+    """
+
+    country: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Country of the scan, when reported.
+    """
+
+    zip: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Postal code of the scan, when reported.
+    """
+
     location: typing.Optional[str] = pydantic.Field(default=None)
     """
     Free-form location string when city/state are absent.

@@ -14,8 +14,16 @@ class ProductSearchResponse(UniversalBaseModel):
     Response from the product search endpoint.
     """
 
-    status: str
-    results: typing.Optional[typing.List[ProductSearchResult]] = None
+    status: str = pydantic.Field()
+    """
+    Status of the search, e.g. `completed`.
+    """
+
+    results: typing.Optional[typing.List[ProductSearchResult]] = pydantic.Field(default=None)
+    """
+    Matching products.
+    """
+
     refinements: typing.Optional[typing.List[SearchRefinementGroup]] = pydantic.Field(default=None)
     """
     Amazon only: the filters (facets) Amazon offers for this search. Null for other retailers.

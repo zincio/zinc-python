@@ -57,7 +57,11 @@ class OrderFulfillment(UniversalBaseModel):
     Free-text checkout instructions, at most 250 characters, followed on a best-effort basis: e.g. a delivery time slot, leaving the package at the door or signing for it, and a courier note. Text in double quotes is typed exactly as written into the retailer's delivery instructions or order-note field. Instructions may only choose among the delivery and service options the checkout offers (a paid service such as haul-away counts toward `max_price`). An order is rejected with `instructions_out_of_scope` when they ask for anything another field controls (speed, substitutions, gift, sellers, price, address, items) or for promo codes, gift cards, loyalty, payment or account changes, or contacting the retailer, and when they contain invisible or control characters, links or email addresses, or chat or markup syntax (tags, role labels such as "system:", code fences). They never fail an order: what was done is reported in `fulfillment.instructions_outcome`. Not applied to Amazon Business orders.
     """
 
-    concessions: typing.Optional[typing.List[FulfillmentConcession]] = None
+    concessions: typing.Optional[typing.List[FulfillmentConcession]] = pydantic.Field(default=None)
+    """
+    Every rule that was actually relaxed. Empty when the order was fulfilled exactly as requested.
+    """
+
     instructions_outcome: typing.Optional[InstructionsOutcome] = pydantic.Field(default=None)
     """
     What was done with `instructions`. Null when the order carried none, or until the order has been placed.

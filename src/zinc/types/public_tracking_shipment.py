@@ -18,11 +18,30 @@ class PublicTrackingShipment(UniversalBaseModel):
     17track URL and Zinc alias are deliberately NOT exposed here.
     """
 
-    carrier: str
-    tracking_number: str
-    status: typing.Optional[TrackingStatus] = None
-    estimated_delivery_date: typing.Optional[dt.date] = None
-    checkpoints: typing.Optional[typing.List[TrackingCheckpointResponse]] = None
+    carrier: str = pydantic.Field()
+    """
+    Shipping carrier, e.g. `ups`.
+    """
+
+    tracking_number: str = pydantic.Field()
+    """
+    The carrier's tracking number.
+    """
+
+    status: typing.Optional[TrackingStatus] = pydantic.Field(default=None)
+    """
+    Where the package is, according to the carrier.
+    """
+
+    estimated_delivery_date: typing.Optional[dt.date] = pydantic.Field(default=None)
+    """
+    The carrier's delivery estimate, as a local date at the destination. Null when it hasn't given one.
+    """
+
+    checkpoints: typing.Optional[typing.List[TrackingCheckpointResponse]] = pydantic.Field(default=None)
+    """
+    Carrier scans for this package.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

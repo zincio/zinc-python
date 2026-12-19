@@ -16,11 +16,30 @@ class OrderBuyingAccount(UniversalBaseModel):
     audit-logged ``POST /admin/accounts/{short_id}/reveal-credential``.
     """
 
-    short_id: str
-    email: str
-    is_global: bool
-    has_password: bool
-    has_totp: bool
+    short_id: str = pydantic.Field()
+    """
+    Short ID of the retailer account.
+    """
+
+    email: str = pydantic.Field()
+    """
+    Login email of the retailer account.
+    """
+
+    is_global: bool = pydantic.Field()
+    """
+    Whether the account belongs to Zinc rather than a customer.
+    """
+
+    has_password: bool = pydantic.Field()
+    """
+    Whether a password is saved for the account.
+    """
+
+    has_totp: bool = pydantic.Field()
+    """
+    Whether a two-factor secret is saved for the account.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

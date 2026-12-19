@@ -10,9 +10,20 @@ from .public_health_response_status import PublicHealthResponseStatus
 
 
 class PublicHealthResponse(UniversalBaseModel):
-    status: PublicHealthResponseStatus
-    components: Components
-    updated_at: dt.datetime
+    status: PublicHealthResponseStatus = pydantic.Field()
+    """
+    Overall status: the worst of the component statuses.
+    """
+
+    components: Components = pydantic.Field()
+    """
+    Status of each part of the service.
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When this status was computed (UTC). Results are cached for a few minutes.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

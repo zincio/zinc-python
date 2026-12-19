@@ -8,8 +8,15 @@ from .case_summary import CaseSummary
 
 
 class CaseListResponse(UniversalBaseModel):
-    cases: typing.List[CaseSummary]
-    total: int
+    cases: typing.List[CaseSummary] = pydantic.Field()
+    """
+    The cases on this page.
+    """
+
+    total: int = pydantic.Field()
+    """
+    Total number of cases matching your filters, across all pages.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

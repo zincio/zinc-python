@@ -10,10 +10,26 @@ from .case_status import CaseStatus
 
 
 class CaseSummary(UniversalBaseModel):
-    id: str
-    order_id: str
-    return_request_id: typing.Optional[str] = None
-    reason: CaseReason
+    id: str = pydantic.Field()
+    """
+    Case ID.
+    """
+
+    order_id: str = pydantic.Field()
+    """
+    The order this case is about.
+    """
+
+    return_request_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The return this case is linked to, if any.
+    """
+
+    reason: CaseReason = pydantic.Field()
+    """
+    What the case is about.
+    """
+
     status: CaseStatus = pydantic.Field()
     """
     `open` — waiting on Zinc. `waiting_on_customer` — Zinc replied and is waiting on you. `on_hold` — waiting on the retailer or carrier. `closed` — resolved; replying reopens it within the case window.
@@ -29,9 +45,20 @@ class CaseSummary(UniversalBaseModel):
     Who opened the case: a teammate's name, or `Zinc support` when Zinc reached out. (The `case.created` webhook's `opened_by` is the side instead: `customer` or `zinc`.)
     """
 
-    created_at: dt.datetime
-    updated_at: dt.datetime
-    closed_at: typing.Optional[dt.datetime] = None
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the case was opened (UTC).
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When the case was last updated (UTC).
+    """
+
+    closed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the case was closed (UTC). Null while it is open.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

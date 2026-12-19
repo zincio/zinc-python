@@ -11,10 +11,25 @@ class SandboxClaimResponse(UniversalBaseModel):
     What a completed claim moved onto the account.
     """
 
-    claimed: bool
-    orders_moved: int
-    keys_moved: int
-    message: str
+    claimed: bool = pydantic.Field()
+    """
+    Whether the sandbox now belongs to your account.
+    """
+
+    orders_moved: int = pydantic.Field()
+    """
+    Number of sandbox orders moved to your account.
+    """
+
+    keys_moved: int = pydantic.Field()
+    """
+    Number of sandbox API keys moved to your account.
+    """
+
+    message: str = pydantic.Field()
+    """
+    Plain-language result, for display.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

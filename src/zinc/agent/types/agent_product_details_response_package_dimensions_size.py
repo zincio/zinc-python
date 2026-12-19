@@ -16,9 +16,24 @@ from .agent_product_details_response_package_dimensions_size_width import (
 
 
 class AgentProductDetailsResponsePackageDimensionsSize(UniversalBaseModel):
-    width: typing.Optional[AgentProductDetailsResponsePackageDimensionsSizeWidth] = None
-    depth: typing.Optional[AgentProductDetailsResponsePackageDimensionsSizeDepth] = None
-    length: typing.Optional[AgentProductDetailsResponsePackageDimensionsSizeLength] = None
+    """
+    Package size.
+    """
+
+    width: typing.Optional[AgentProductDetailsResponsePackageDimensionsSizeWidth] = pydantic.Field(default=None)
+    """
+    Package width.
+    """
+
+    depth: typing.Optional[AgentProductDetailsResponsePackageDimensionsSizeDepth] = pydantic.Field(default=None)
+    """
+    Package depth.
+    """
+
+    length: typing.Optional[AgentProductDetailsResponsePackageDimensionsSizeLength] = pydantic.Field(default=None)
+    """
+    Package length.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

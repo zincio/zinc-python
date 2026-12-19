@@ -13,9 +13,20 @@ class DeliveryMapResponse(UniversalBaseModel):
     Recent delivered orders as deduplicated, anonymized map points.
     """
 
-    points: typing.List[DeliveryMapPoint]
-    window_days: int
-    generated_at: dt.datetime
+    points: typing.List[DeliveryMapPoint] = pydantic.Field()
+    """
+    The map points.
+    """
+
+    window_days: int = pydantic.Field()
+    """
+    How many days of deliveries are included.
+    """
+
+    generated_at: dt.datetime = pydantic.Field()
+    """
+    When this data was generated (UTC).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -7,6 +7,10 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class GetProductDetailsProductsProductIdGetResponsePackageDimensionsSizeLength(UniversalBaseModel):
+    """
+    Package length.
+    """
+
     amount: typing.Optional[float] = pydantic.Field(default=None)
     """
     Numeric amount.

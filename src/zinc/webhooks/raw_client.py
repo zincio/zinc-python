@@ -31,6 +31,7 @@ class RawWebhooksClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -99,6 +100,7 @@ class RawWebhooksClient:
             Absolute http(s) URL that receives order and return events.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -163,6 +165,7 @@ class RawWebhooksClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -217,6 +220,7 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -285,6 +289,7 @@ class AsyncRawWebhooksClient:
             Absolute http(s) URL that receives order and return events.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -349,6 +354,7 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

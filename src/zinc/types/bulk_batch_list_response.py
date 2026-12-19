@@ -12,8 +12,15 @@ class BulkBatchListResponse(UniversalBaseModel):
     A user's recent bulk-upload batches (newest first).
     """
 
-    batches: typing.Optional[typing.List[BulkBatchResponse]] = None
-    total: int
+    batches: typing.Optional[typing.List[BulkBatchResponse]] = pydantic.Field(default=None)
+    """
+    Your bulk-upload batches, newest first.
+    """
+
+    total: int = pydantic.Field()
+    """
+    Total number of batches, across all pages.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

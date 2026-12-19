@@ -17,10 +17,25 @@ class LifetimeV1Stats(UniversalBaseModel):
     in-code cold-start fallback constant.
     """
 
-    orders_successful: int
-    gmv_cents: int
-    as_of: dt.date
-    source: typing.Optional[LifetimeV1StatsSource] = None
+    orders_successful: int = pydantic.Field()
+    """
+    Orders successfully placed through the v1 API.
+    """
+
+    gmv_cents: int = pydantic.Field()
+    """
+    Total value of those orders, in cents.
+    """
+
+    as_of: dt.date = pydantic.Field()
+    """
+    Date the v1 figures were taken.
+    """
+
+    source: typing.Optional[LifetimeV1StatsSource] = pydantic.Field(default=None)
+    """
+    `computed`: from the latest periodic snapshot. `seeded`: a fixed fallback used before a snapshot exists.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

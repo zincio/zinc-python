@@ -12,21 +12,40 @@ class FulfillmentConcession(UniversalBaseModel):
     One rule that was actually relaxed while placing the order.
     """
 
-    concern: FulfillmentConcessionConcern
+    concern: FulfillmentConcessionConcern = pydantic.Field()
+    """
+    Which rule was relaxed: `gift`, `items` or `quantity`.
+    """
+
     code: str = pydantic.Field()
     """
     Worker error code that would have failed a strict order.
     """
 
-    message: typing.Optional[str] = None
+    message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable detail, when available.
+    """
+
     item_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Order item this concession is about, if any.
     """
 
-    url: typing.Optional[str] = None
-    requested_quantity: typing.Optional[int] = None
-    fulfilled_quantity: typing.Optional[int] = None
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The product involved, when the concession is about one.
+    """
+
+    requested_quantity: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Units you asked for. Set on `quantity` concessions.
+    """
+
+    fulfilled_quantity: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Units actually bought. Set on `quantity` concessions.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

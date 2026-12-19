@@ -11,18 +11,45 @@ class BulkRowResult(UniversalBaseModel):
     Per-row outcome once a batch has been (or is being) processed.
     """
 
-    index: int
+    index: int = pydantic.Field()
+    """
+    Zero-based row index in the uploaded file.
+    """
+
     status: str = pydantic.Field()
     """
     placed | failed | pending
     """
 
-    order_id: typing.Optional[str] = None
-    order_status: typing.Optional[str] = None
-    error: typing.Optional[str] = None
-    recipient: typing.Optional[str] = None
-    product_urls: typing.Optional[typing.List[str]] = None
-    passthrough: typing.Optional[typing.Dict[str, typing.Any]] = None
+    order_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the order created from this row. Null until the row is placed, or if it failed.
+    """
+
+    order_status: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The order's current status, looked up when you make the request. Null when there is no order.
+    """
+
+    error: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why the row failed. Null otherwise.
+    """
+
+    recipient: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Recipient's full name. Null when the row could not be parsed.
+    """
+
+    product_urls: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Product URLs read from the row.
+    """
+
+    passthrough: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Columns that don't map to an order field, returned as uploaded.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

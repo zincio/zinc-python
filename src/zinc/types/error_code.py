@@ -33,6 +33,8 @@ ErrorCode = typing.Union[
         "guest_checkout_not_supported",
         "instructions_out_of_scope",
         "instructions_not_available",
+        "personalization_out_of_scope",
+        "personalization_not_available",
         "invalid_variant",
         "unsupported_product",
         "out_of_stock",

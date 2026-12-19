@@ -12,9 +12,20 @@ class ErrorDetail(UniversalBaseModel):
     Standard error response body.
     """
 
-    code: ErrorCode
-    message: str
-    details: typing.Optional[typing.Dict[str, typing.Any]] = None
+    code: ErrorCode = pydantic.Field()
+    """
+    Machine-readable error code.
+    """
+
+    message: str = pydantic.Field()
+    """
+    Human-readable explanation.
+    """
+
+    details: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Extra context for this error. Contents vary by `code`; null when there is none.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

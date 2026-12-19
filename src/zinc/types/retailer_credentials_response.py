@@ -13,10 +13,26 @@ class RetailerCredentialsResponse(UniversalBaseModel):
     Response model for retailer credentials.
     """
 
-    id: str
-    short_id: str
-    email: str
-    retailer: typing.Optional[str] = None
+    id: str = pydantic.Field()
+    """
+    Internal ID of the saved account.
+    """
+
+    short_id: str = pydantic.Field()
+    """
+    Short ID (`zn_acct_…`). Send it as `retailer_credentials_id` to order on this account.
+    """
+
+    email: str = pydantic.Field()
+    """
+    Login email for the retailer account.
+    """
+
+    retailer: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Retailer the account is for, e.g. `amazon`. Null when it applies as the default.
+    """
+
     retailer_id: typing.Optional[int] = pydantic.Field(default=None)
     """
     The storefront this credential logs in to. NULL when its `retailer` slug has no catalog row — the two are kept in step automatically, so a NULL here means the slug is not (yet) a known storefront.
@@ -57,7 +73,11 @@ class RetailerCredentialsResponse(UniversalBaseModel):
     When this credential was last released after a job completed.
     """
 
-    retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = None
+    retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Retailer-specific settings for the account.
+    """
+
     account_type: typing.Optional[CredentialAccountType] = pydantic.Field(default=None)
     """
     `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
@@ -68,8 +88,15 @@ class RetailerCredentialsResponse(UniversalBaseModel):
     Email address to forward retailer emails to for verification and 2FA code extraction.
     """
 
-    created_at: dt.datetime
-    updated_at: dt.datetime
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the account was saved (UTC).
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When the account was last updated (UTC).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

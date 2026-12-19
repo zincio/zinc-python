@@ -13,7 +13,11 @@ class HttpValidationError(UniversalBaseModel):
     Body of every request-validation 422.
     """
 
-    error: ValidationErrorEnvelope
+    error: ValidationErrorEnvelope = pydantic.Field()
+    """
+    The validation error, in the standard error format.
+    """
+
     detail: typing.List[ValidationError] = pydantic.Field()
     """
     FastAPI's raw validation errors, kept for clients that already parse them. Prefer `error`.

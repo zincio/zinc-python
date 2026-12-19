@@ -11,8 +11,15 @@ class LifetimeTotals(UniversalBaseModel):
     Combined v1 + v2 all-time totals.
     """
 
-    orders_successful: int
-    gmv_cents: int
+    orders_successful: int = pydantic.Field()
+    """
+    Orders successfully placed.
+    """
+
+    gmv_cents: int = pydantic.Field()
+    """
+    Total value of those orders, in cents.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -10,8 +10,16 @@ from .order_cancellation_status import OrderCancellationStatus
 
 
 class OrderCancellationResponse(UniversalBaseModel):
-    id: str
-    order_id: str
+    id: str = pydantic.Field()
+    """
+    Cancellation ID.
+    """
+
+    order_id: str = pydantic.Field()
+    """
+    The order being cancelled.
+    """
+
     status: OrderCancellationStatus = pydantic.Field()
     """
     `requested` (accepted, about to ask the retailer), `submitted` (the retailer was asked; waiting for it to confirm), `succeeded` (cancelled and refunded) or `failed`.
@@ -32,14 +40,25 @@ class OrderCancellationResponse(UniversalBaseModel):
     Cents refunded when `succeeded`.
     """
 
-    requested_at: dt.datetime
-    submitted_at: typing.Optional[dt.datetime] = None
+    requested_at: dt.datetime = pydantic.Field()
+    """
+    When you requested the cancellation (UTC).
+    """
+
+    submitted_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When Zinc asked the retailer to cancel (UTC). Null until then.
+    """
+
     deadline_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     When the cancel fails as `retailer_timeout` if the retailer hasn't confirmed it.
     """
 
-    resolved_at: typing.Optional[dt.datetime] = None
+    resolved_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the cancellation succeeded or failed (UTC). Null until then.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

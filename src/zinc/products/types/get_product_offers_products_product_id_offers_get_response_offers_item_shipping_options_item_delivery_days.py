@@ -7,6 +7,10 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class GetProductOffersProductsProductIdOffersGetResponseOffersItemShippingOptionsItemDeliveryDays(UniversalBaseModel):
+    """
+    How long delivery takes, in days.
+    """
+
     min: typing.Optional[int] = pydantic.Field(default=None)
     """
     Earliest delivery, in days.

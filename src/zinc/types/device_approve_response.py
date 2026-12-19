@@ -7,9 +7,20 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class DeviceApproveResponse(UniversalBaseModel):
-    status: str
-    name: str
-    message: str
+    status: str = pydantic.Field()
+    """
+    The resulting status: `approved`, `denied` or `pending`.
+    """
+
+    name: str = pydantic.Field()
+    """
+    Name of the agent or device that asked to sign in.
+    """
+
+    message: str = pydantic.Field()
+    """
+    Plain-language result, for display.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

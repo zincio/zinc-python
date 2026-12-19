@@ -11,9 +11,20 @@ class SandboxClaimSummary(UniversalBaseModel):
     What claiming the agent's sandbox moved onto the approving account.
     """
 
-    orders_moved: int
-    keys_moved: int
-    note: typing.Optional[str] = None
+    orders_moved: int = pydantic.Field()
+    """
+    Number of sandbox orders moved to the account.
+    """
+
+    keys_moved: int = pydantic.Field()
+    """
+    Number of sandbox API keys moved to the account.
+    """
+
+    note: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    What the move means for your keys.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

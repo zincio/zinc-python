@@ -11,10 +11,25 @@ class SearchShowing(UniversalBaseModel):
     Where this page sits in Amazon's result count.
     """
 
-    start: typing.Optional[int] = None
-    end: typing.Optional[int] = None
-    of: typing.Optional[int] = None
-    pages: typing.Optional[int] = None
+    start: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Position of the first result on this page.
+    """
+
+    end: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Position of the last result on this page.
+    """
+
+    of: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Total number of results Amazon reports.
+    """
+
+    pages: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of result pages.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

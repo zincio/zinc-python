@@ -21,7 +21,11 @@ class RetailerCheckRetailer(UniversalBaseModel):
     Brand slug, e.g. 'amazon'
     """
 
-    display_name: typing.Optional[str] = None
+    display_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Retailer name for display.
+    """
+
     country: typing.Optional[str] = pydantic.Field(default=None)
     """
     The market this storefront is, or null when unscoped.

@@ -8,9 +8,20 @@ from .validation_error_loc_item import ValidationErrorLocItem
 
 
 class ValidationError(UniversalBaseModel):
-    loc: typing.List[ValidationErrorLocItem]
-    msg: str
-    type: str
+    loc: typing.List[ValidationErrorLocItem] = pydantic.Field()
+    """
+    Path to the rejected input, starting with its source (`body`, `query`, `path` or `header`).
+    """
+
+    msg: str = pydantic.Field()
+    """
+    Why the input was rejected.
+    """
+
+    type: str = pydantic.Field()
+    """
+    Error type, e.g. `missing`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

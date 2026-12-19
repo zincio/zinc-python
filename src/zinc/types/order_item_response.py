@@ -6,6 +6,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .order_item_status import OrderItemStatus
+from .personalization_outcome import PersonalizationOutcome
 from .product_condition import ProductCondition
 from .product_variant import ProductVariant
 
@@ -18,22 +19,75 @@ class OrderItemResponse(UniversalBaseModel):
     ``OrderItemResponse.model_validate(item)`` rather than enumerating fields.
     """
 
-    id: str
-    url: str
-    quantity: int
-    variant: typing.Optional[typing.List[ProductVariant]] = None
-    condition_in: typing.Optional[typing.List[ProductCondition]] = None
-    condition_not_in: typing.Optional[typing.List[ProductCondition]] = None
-    status: OrderItemStatus
-    cancellation_reason: typing.Optional[str] = None
-    error_type: typing.Optional[str] = None
+    id: str = pydantic.Field()
+    """
+    Order item ID. Use it to open a return for this item.
+    """
+
+    url: str = pydantic.Field()
+    """
+    Product page URL you ordered.
+    """
+
+    quantity: int = pydantic.Field()
+    """
+    Number of units ordered.
+    """
+
+    variant: typing.Optional[typing.List[ProductVariant]] = pydantic.Field(default=None)
+    """
+    The product options you asked for, such as color or size. Null when none were given.
+    """
+
+    condition_in: typing.Optional[typing.List[ProductCondition]] = pydantic.Field(default=None)
+    """
+    Conditions you allowed. Null means no constraint.
+    """
+
+    condition_not_in: typing.Optional[typing.List[ProductCondition]] = pydantic.Field(default=None)
+    """
+    Conditions you ruled out. Null means no constraint.
+    """
+
+    personalization: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The personalization you asked for. Null when none was given.
+    """
+
+    personalization_outcome: typing.Optional[PersonalizationOutcome] = pydantic.Field(default=None)
+    """
+    What was done with `personalization`: set once the order is placed (`applied`) or fails because it couldn't be entered (`not_applied`). Null on items without personalization and until then.
+    """
+
+    status: OrderItemStatus = pydantic.Field()
+    """
+    `pending`, `processing`, `ordered`, `shipped`, `available_for_pickup` (waiting at a carrier facility to be collected), `delivered`, `cancelled`, `failed`, or `skipped` (the order was placed without this item, because `fulfillment.items` allowed it).
+    """
+
+    cancellation_reason: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why the item was cancelled, when known. Null otherwise.
+    """
+
+    error_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why a `skipped` item could not be bought, as an error code such as `product_out_of_stock`. Null otherwise.
+    """
+
     tracking_number_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     Ids of the `tracking_numbers[]` known to carry this item, best effort. Null when unknown (never an empty list). The reverse of `tracking_numbers[].order_item_ids`.
     """
 
-    created_at: dt.datetime
-    updated_at: dt.datetime
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the item was created (UTC).
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When the item was last updated (UTC).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

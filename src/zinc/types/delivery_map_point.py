@@ -18,9 +18,24 @@ class DeliveryMapPoint(UniversalBaseModel):
     or per-point timestamp.
     """
 
-    lat: float
-    long_: typing_extensions.Annotated[float, FieldMetadata(alias="long"), pydantic.Field(alias="long")]
-    emoji: str
+    lat: float = pydantic.Field()
+    """
+    Approximate latitude, from the ZIP code.
+    """
+
+    long_: typing_extensions.Annotated[
+        float,
+        FieldMetadata(alias="long"),
+        pydantic.Field(alias="long", description="Approximate longitude, from the ZIP code."),
+    ]
+    """
+    Approximate longitude, from the ZIP code.
+    """
+
+    emoji: str = pydantic.Field()
+    """
+    Emoji for the kind of item delivered.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

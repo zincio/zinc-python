@@ -12,16 +12,55 @@ class BulkValidateResponse(UniversalBaseModel):
     Dry-run summary returned before any orders are placed.
     """
 
-    filename: typing.Optional[str] = None
-    total_rows: int
-    valid_rows: int
-    invalid_rows: int
-    estimated_total_cents: int
-    wallet_balance_cents: int
-    sufficient_funds: bool
-    billed_by_invoice: typing.Optional[bool] = None
-    over_credit_limit: typing.Optional[bool] = None
-    rows: typing.Optional[typing.List[BulkRowValidation]] = None
+    filename: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The `filename` you sent, echoed back.
+    """
+
+    total_rows: int = pydantic.Field()
+    """
+    Number of rows in the upload.
+    """
+
+    valid_rows: int = pydantic.Field()
+    """
+    Rows that passed validation.
+    """
+
+    invalid_rows: int = pydantic.Field()
+    """
+    Rows with at least one error.
+    """
+
+    estimated_total_cents: int = pydantic.Field()
+    """
+    Most the valid rows could cost, in cents: the sum of their `max_price` values plus the per-order API fees.
+    """
+
+    wallet_balance_cents: int = pydantic.Field()
+    """
+    Your current wallet balance, in cents.
+    """
+
+    sufficient_funds: bool = pydantic.Field()
+    """
+    Whether the batch can be funded: your wallet balance covers `estimated_total_cents` or, when `billed_by_invoice` is true, your account is within its credit limit.
+    """
+
+    billed_by_invoice: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when your account is invoiced monthly, so these orders are not drawn from your wallet.
+    """
+
+    over_credit_limit: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when an invoiced account has reached its credit limit. `sufficient_funds` is then false.
+    """
+
+    rows: typing.Optional[typing.List[BulkRowValidation]] = pydantic.Field(default=None)
+    """
+    Validation result for each row, in upload order.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

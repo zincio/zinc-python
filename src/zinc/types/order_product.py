@@ -19,8 +19,16 @@ class OrderProduct(UniversalBaseModel):
     }```
     """
 
-    url: str
-    quantity: typing.Optional[int] = None
+    url: str = pydantic.Field()
+    """
+    Product page URL on the retailer's site.
+    """
+
+    quantity: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of units to buy, from 1 to 100.
+    """
+
     variant: typing.Optional[typing.List[ProductVariant]] = pydantic.Field(default=None)
     """
     Product variants to select (e.g., color, size)
@@ -34,6 +42,11 @@ class OrderProduct(UniversalBaseModel):
     condition_not_in: typing.Optional[typing.List[ProductCondition]] = pydantic.Field(default=None)
     """
     Condition denylist. The agent will not buy an offer whose condition is in this list. Each value must be a canonical condition. Omit or send null/[] for no constraint.
+    """
+
+    personalization: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    How to personalize this item, at most 250 characters: the text to put on it and choices among the item's own personalization options (font, thread or ink color, placement, monogram style). Text in double quotes is entered exactly as written, never shortened or reworded. Every unit of the line gets the same personalization; for different text, send separate lines with the same `url`. Strict: when the store doesn't offer all of it, the order fails with `personalization_not_applied` and nothing is bought. A personalization fee counts toward `max_price`. Rejected with `personalization_out_of_scope` when it asks for anything another field controls (the variant, quantity, shipping, gift message, price, sellers), money or account changes, file or image uploads, or messaging the seller; and with `personalization_not_available` for an Amazon order without `retailer_credentials_id`. What was entered is reported in the item's `personalization_outcome`. No images.
     """
 
     if IS_PYDANTIC_V2:

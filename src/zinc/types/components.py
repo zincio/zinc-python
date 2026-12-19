@@ -10,9 +10,20 @@ from .components_queue import ComponentsQueue
 
 
 class Components(UniversalBaseModel):
-    db: ComponentsDb
-    queue: ComponentsQueue
-    ordering: ComponentsOrdering
+    db: ComponentsDb = pydantic.Field()
+    """
+    Database status: `up`, `warning` or `down`.
+    """
+
+    queue: ComponentsQueue = pydantic.Field()
+    """
+    Order queue status: `up`, `warning` or `down`.
+    """
+
+    ordering: ComponentsOrdering = pydantic.Field()
+    """
+    Order placement status: `up`, `warning` or `down`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

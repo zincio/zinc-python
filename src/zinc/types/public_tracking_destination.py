@@ -14,12 +14,35 @@ class PublicTrackingDestination(UniversalBaseModel):
     on the shipping address (street, city, state, ZIP, country) is shown.
     """
 
-    address_line1: typing.Optional[str] = None
-    address_line2: typing.Optional[str] = None
-    city: typing.Optional[str] = None
-    state: typing.Optional[str] = None
-    postal_code: typing.Optional[str] = None
-    country: typing.Optional[str] = None
+    address_line1: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Street address.
+    """
+
+    address_line2: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Apartment, suite or unit.
+    """
+
+    city: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    City or town.
+    """
+
+    state: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    State, province or region.
+    """
+
+    postal_code: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Postal code.
+    """
+
+    country: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Two-letter country code (ISO 3166-1 alpha-2).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

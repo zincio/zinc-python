@@ -16,9 +16,30 @@ from .get_product_details_products_product_id_get_response_package_dimensions_si
 
 
 class GetProductDetailsProductsProductIdGetResponsePackageDimensionsSize(UniversalBaseModel):
-    width: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsSizeWidth] = None
-    depth: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsSizeDepth] = None
-    length: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsSizeLength] = None
+    """
+    Package size.
+    """
+
+    width: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsSizeWidth] = pydantic.Field(
+        default=None
+    )
+    """
+    Package width.
+    """
+
+    depth: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsSizeDepth] = pydantic.Field(
+        default=None
+    )
+    """
+    Package depth.
+    """
+
+    length: typing.Optional[GetProductDetailsProductsProductIdGetResponsePackageDimensionsSizeLength] = pydantic.Field(
+        default=None
+    )
+    """
+    Package length.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -23,12 +23,36 @@ class WalletResponse(UniversalBaseModel):
     drift.
     """
 
-    id: str
-    user_id: int
-    balance: int
-    wallet_type: WalletType
-    created_at: dt.datetime
-    updated_at: dt.datetime
+    id: str = pydantic.Field()
+    """
+    Wallet ID.
+    """
+
+    user_id: int = pydantic.Field()
+    """
+    ID of the user who owns the wallet.
+    """
+
+    balance: int = pydantic.Field()
+    """
+    Wallet balance in cents. To check whether an order is covered, use `spendable_balance`.
+    """
+
+    wallet_type: WalletType = pydantic.Field()
+    """
+    Kind of wallet. `purchases` pays for orders.
+    """
+
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the wallet was created (UTC).
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When the wallet was last updated (UTC).
+    """
+
     spendable_balance: typing.Optional[int] = pydantic.Field(default=None)
     """
     Balance available to spend on orders, in cents. Excludes in-flight Connect hold reservations, which transiently inflate `balance`. This is the figure the order balance check compares against.

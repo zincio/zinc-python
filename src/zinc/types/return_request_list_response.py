@@ -8,8 +8,15 @@ from .return_request_response import ReturnRequestResponse
 
 
 class ReturnRequestListResponse(UniversalBaseModel):
-    return_requests: typing.List[ReturnRequestResponse]
-    total: int
+    return_requests: typing.List[ReturnRequestResponse] = pydantic.Field()
+    """
+    The returns on this page.
+    """
+
+    total: int = pydantic.Field()
+    """
+    Total number of returns matching your filters, across all pages.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

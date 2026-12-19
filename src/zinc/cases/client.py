@@ -48,19 +48,25 @@ class CasesClient:
         Parameters
         ----------
         limit : typing.Optional[int]
+            Number of cases to return
 
         offset : typing.Optional[int]
+            Number of cases to skip
 
         status : typing.Optional[CaseStatus]
+            Filter by case status
 
         reason : typing.Optional[CaseReason]
+            Filter by case reason
 
         order_id : typing.Optional[str]
+            Only cases on this order
 
         search : typing.Optional[str]
             Partial match on order ID or case ID
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -113,14 +119,19 @@ class CasesClient:
         Parameters
         ----------
         order_id : str
+            The order the case is about.
 
         reason : CaseReason
+            What the case is about. `return` also needs `return_request_id`.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         body : typing.Optional[str]
+            Your message to Zinc support.
 
         return_request_id : typing.Optional[str]
+            The return the case is about. Only with `reason=return`.
 
         files : typing.Optional[typing.List[core.File]]
             See core.File for more documentation
@@ -169,8 +180,10 @@ class CasesClient:
         Parameters
         ----------
         case_id : str
+            Case ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -211,10 +224,13 @@ class CasesClient:
         Parameters
         ----------
         case_id : str
+            Case ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         body : typing.Optional[str]
+            Your message to Zinc support.
 
         files : typing.Optional[typing.List[core.File]]
             See core.File for more documentation
@@ -256,8 +272,10 @@ class CasesClient:
         Parameters
         ----------
         case_id : str
+            Case ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -315,19 +333,25 @@ class AsyncCasesClient:
         Parameters
         ----------
         limit : typing.Optional[int]
+            Number of cases to return
 
         offset : typing.Optional[int]
+            Number of cases to skip
 
         status : typing.Optional[CaseStatus]
+            Filter by case status
 
         reason : typing.Optional[CaseReason]
+            Filter by case reason
 
         order_id : typing.Optional[str]
+            Only cases on this order
 
         search : typing.Optional[str]
             Partial match on order ID or case ID
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -388,14 +412,19 @@ class AsyncCasesClient:
         Parameters
         ----------
         order_id : str
+            The order the case is about.
 
         reason : CaseReason
+            What the case is about. `return` also needs `return_request_id`.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         body : typing.Optional[str]
+            Your message to Zinc support.
 
         return_request_id : typing.Optional[str]
+            The return the case is about. Only with `reason=return`.
 
         files : typing.Optional[typing.List[core.File]]
             See core.File for more documentation
@@ -452,8 +481,10 @@ class AsyncCasesClient:
         Parameters
         ----------
         case_id : str
+            Case ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -504,10 +535,13 @@ class AsyncCasesClient:
         Parameters
         ----------
         case_id : str
+            Case ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         body : typing.Optional[str]
+            Your message to Zinc support.
 
         files : typing.Optional[typing.List[core.File]]
             See core.File for more documentation
@@ -557,8 +591,10 @@ class AsyncCasesClient:
         Parameters
         ----------
         case_id : str
+            Case ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

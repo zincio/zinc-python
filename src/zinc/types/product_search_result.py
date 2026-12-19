@@ -13,34 +13,145 @@ class ProductSearchResult(UniversalBaseModel):
     Common fields are required or have defaults; retailer-specific fields are optional.
     """
 
-    product_id: str
-    title: str
-    image: typing.Optional[str] = None
-    brand: typing.Optional[str] = None
-    price: typing.Optional[int] = None
-    stars: typing.Optional[float] = None
-    num_reviews: typing.Optional[int] = None
-    num_offers_estimate: typing.Optional[int] = None
-    num_sales: typing.Optional[int] = None
-    product_details: typing.Optional[typing.List[typing.Any]] = None
-    fresh: typing.Optional[bool] = None
-    prime: typing.Optional[bool] = None
-    pantry: typing.Optional[bool] = None
-    addon: typing.Optional[bool] = None
-    ship_price: typing.Optional[int] = None
-    upc: typing.Optional[str] = None
-    mpn: typing.Optional[str] = None
-    available: typing.Optional[bool] = None
-    available_online: typing.Optional[bool] = None
-    available_instore: typing.Optional[bool] = None
-    freight_shipping: typing.Optional[bool] = None
-    preorder: typing.Optional[bool] = None
-    first_party_seller: typing.Optional[bool] = None
-    buyapi_hint: typing.Optional[bool] = None
-    url: typing.Optional[str] = None
-    variant_id: typing.Optional[str] = None
-    currency_code: typing.Optional[str] = None
-    has_variants: typing.Optional[bool] = None
+    product_id: str = pydantic.Field()
+    """
+    The retailer's product identifier, e.g. an Amazon ASIN.
+    """
+
+    title: str = pydantic.Field()
+    """
+    Product title.
+    """
+
+    image: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Product image URL.
+    """
+
+    brand: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Brand name, when reported.
+    """
+
+    price: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Price in minor units (cents) of `currency_code`, or US cents when that is null.
+    """
+
+    stars: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Average customer rating, out of 5.
+    """
+
+    num_reviews: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of customer reviews.
+    """
+
+    num_offers_estimate: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Amazon only: estimated number of offers for the product.
+    """
+
+    num_sales: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Amazon only: Amazon's "N+ bought in past month" figure, a rounded-down count for the last month. Not lifetime sales.
+    """
+
+    product_details: typing.Optional[typing.List[typing.Any]] = pydantic.Field(default=None)
+    """
+    Amazon only: extra details shown with the listing.
+    """
+
+    fresh: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Amazon only: whether this is an Amazon Fresh item.
+    """
+
+    prime: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Amazon only: whether the listing is Prime eligible.
+    """
+
+    pantry: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Amazon only: whether this is a Prime Pantry item.
+    """
+
+    addon: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Amazon only: whether this is an add-on item, sold only as part of a larger order.
+    """
+
+    ship_price: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Shipping price in cents, when reported (Walmart, Best Buy).
+    """
+
+    upc: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Walmart only: UPC barcode number.
+    """
+
+    mpn: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Walmart only: manufacturer part number.
+    """
+
+    available: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the product can be bought. Null when unknown or not reported for this retailer.
+    """
+
+    available_online: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the product can be shipped to you (Walmart, Best Buy). Null when unknown.
+    """
+
+    available_instore: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the product is available in stores (Walmart, Best Buy). Null when unknown.
+    """
+
+    freight_shipping: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Walmart only: whether the product ships by freight.
+    """
+
+    preorder: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Walmart only: whether the product is a preorder.
+    """
+
+    first_party_seller: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Walmart only: whether the product is sold by Walmart itself.
+    """
+
+    buyapi_hint: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Amazon only: false when the item cannot be ordered through Zinc, true when it might be. Null when not reported.
+    """
+
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Product page URL (Shopify, Etsy). Null elsewhere.
+    """
+
+    variant_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Shopify only: ID of the default variant.
+    """
+
+    currency_code: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Currency of `price`, such as `EUR`. Set on Etsy and Amazon UAE results; null elsewhere.
+    """
+
+    has_variants: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Etsy only: true when an option such as size or color must be chosen before ordering. Null when unknown.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

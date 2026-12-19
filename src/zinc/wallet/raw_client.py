@@ -48,6 +48,7 @@ class RawWalletClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -123,12 +124,16 @@ class RawWalletClient:
         Parameters
         ----------
         limit : typing.Optional[int]
+            Number of transactions to return
 
         offset : typing.Optional[int]
+            Number of transactions to skip
 
         type : typing.Optional[typing.Sequence[TransactionType]]
+            Filter by transaction type. Repeat to ask for several.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -199,8 +204,10 @@ class RawWalletClient:
         Parameters
         ----------
         transaction_id : str
+            Transaction ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -279,6 +286,7 @@ class AsyncRawWalletClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -354,12 +362,16 @@ class AsyncRawWalletClient:
         Parameters
         ----------
         limit : typing.Optional[int]
+            Number of transactions to return
 
         offset : typing.Optional[int]
+            Number of transactions to skip
 
         type : typing.Optional[typing.Sequence[TransactionType]]
+            Filter by transaction type. Repeat to ask for several.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -430,8 +442,10 @@ class AsyncRawWalletClient:
         Parameters
         ----------
         transaction_id : str
+            Transaction ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

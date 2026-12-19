@@ -15,9 +15,21 @@ class WalletFeeAllowance(UniversalBaseModel):
     its normal fee again with nothing to do.
     """
 
-    orders_granted: int
-    orders_remaining: int
-    data_calls_granted: int
+    orders_granted: int = pydantic.Field()
+    """
+    Fee-free orders you were given.
+    """
+
+    orders_remaining: int = pydantic.Field()
+    """
+    Fee-free orders you have left.
+    """
+
+    data_calls_granted: int = pydantic.Field()
+    """
+    Fee-free data calls you were given.
+    """
+
     data_calls_remaining: int = pydantic.Field()
     """
     May lag live usage by up to a minute: data calls are metered in batches.

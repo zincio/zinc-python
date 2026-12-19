@@ -9,13 +9,20 @@ from .validation_error_envelope_code import ValidationErrorEnvelopeCode
 
 
 class ValidationErrorEnvelope(UniversalBaseModel):
-    code: ValidationErrorEnvelopeCode
+    code: ValidationErrorEnvelopeCode = pydantic.Field()
+    """
+    Always `validation_error`.
+    """
+
     message: str = pydantic.Field()
     """
     Human-readable summary of the first few rejected inputs; `details.errors` lists every one.
     """
 
-    details: ValidationErrorDetails
+    details: ValidationErrorDetails = pydantic.Field()
+    """
+    The rejected inputs.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

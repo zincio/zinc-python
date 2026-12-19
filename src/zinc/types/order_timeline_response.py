@@ -17,9 +17,20 @@ class OrderTimelineResponse(UniversalBaseModel):
     retroactively on every historical order.
     """
 
-    order_id: str
-    current_status: OrderStatus
-    milestones: typing.List[OrderMilestone]
+    order_id: str = pydantic.Field()
+    """
+    Order ID.
+    """
+
+    current_status: OrderStatus = pydantic.Field()
+    """
+    The order's current status.
+    """
+
+    milestones: typing.List[OrderMilestone] = pydantic.Field()
+    """
+    What has happened to the order, oldest first.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

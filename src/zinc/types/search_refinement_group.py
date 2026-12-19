@@ -12,8 +12,15 @@ class SearchRefinementGroup(UniversalBaseModel):
     An Amazon search filter (e.g. Brand, Price, Department) and its values.
     """
 
-    group_name: typing.Optional[str] = None
-    options: typing.Optional[typing.List[SearchRefinementOption]] = None
+    group_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the filter, e.g. `Brand`.
+    """
+
+    options: typing.Optional[typing.List[SearchRefinementOption]] = pydantic.Field(default=None)
+    """
+    The values you can filter by.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -12,10 +12,25 @@ class OrderListResponse(UniversalBaseModel):
     List of orders for a particular user_id
     """
 
-    orders: typing.List[OrderResponse]
-    total: int
-    limit: int
-    offset: int
+    orders: typing.List[OrderResponse] = pydantic.Field()
+    """
+    The orders on this page.
+    """
+
+    total: int = pydantic.Field()
+    """
+    Total number of orders matching your filters, across all pages.
+    """
+
+    limit: int = pydantic.Field()
+    """
+    Maximum number of orders per page.
+    """
+
+    offset: int = pydantic.Field()
+    """
+    Number of orders skipped before this page.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -18,12 +18,35 @@ class ErrorDetails(UniversalBaseModel):
     growing loose top-level keys on the job output.
     """
 
-    code: str
-    message: str
-    url: typing.Optional[str] = None
-    address_validation_reasons: typing.Optional[typing.List[str]] = None
-    field_errors: typing.Optional[typing.List[FieldError]] = None
-    line_rejections: typing.Optional[typing.List[LineRejection]] = None
+    code: str = pydantic.Field()
+    """
+    Error code for the failure.
+    """
+
+    message: str = pydantic.Field()
+    """
+    Human-readable failure message.
+    """
+
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The product the failure is about; matches an item's `url`. Null when it isn't about one specific product.
+    """
+
+    address_validation_reasons: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Why the shipping address was rejected. Only set on `invalid_shipping_address` failures.
+    """
+
+    field_errors: typing.Optional[typing.List[FieldError]] = pydantic.Field(default=None)
+    """
+    Individual fields that failed validation. Empty when there is no per-field breakdown.
+    """
+
+    line_rejections: typing.Optional[typing.List[LineRejection]] = pydantic.Field(default=None)
+    """
+    Order lines the retailer rejected. Empty when it did not reject specific lines.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

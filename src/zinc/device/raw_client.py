@@ -46,6 +46,7 @@ class RawDeviceClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Optional. Your sandbox key, as `Bearer zn_test_…`, to move its orders onto the account that approves.
 
         request : typing.Optional[DeviceCodeCreate]
 
@@ -110,6 +111,7 @@ class RawDeviceClient:
         Parameters
         ----------
         user_code : str
+            The code shown to the person approving the sign-in.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -169,10 +171,13 @@ class RawDeviceClient:
         Parameters
         ----------
         user_code : str
+            The code shown to the person approving the sign-in.
 
         granted : bool
+            True to approve the sign-in, false to deny it.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -233,6 +238,7 @@ class RawDeviceClient:
         Parameters
         ----------
         device_code : str
+            The `device_code` returned when the sign-in was started.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -328,6 +334,7 @@ class AsyncRawDeviceClient:
         Parameters
         ----------
         authorization : typing.Optional[str]
+            Optional. Your sandbox key, as `Bearer zn_test_…`, to move its orders onto the account that approves.
 
         request : typing.Optional[DeviceCodeCreate]
 
@@ -392,6 +399,7 @@ class AsyncRawDeviceClient:
         Parameters
         ----------
         user_code : str
+            The code shown to the person approving the sign-in.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -451,10 +459,13 @@ class AsyncRawDeviceClient:
         Parameters
         ----------
         user_code : str
+            The code shown to the person approving the sign-in.
 
         granted : bool
+            True to approve the sign-in, false to deny it.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -515,6 +526,7 @@ class AsyncRawDeviceClient:
         Parameters
         ----------
         device_code : str
+            The `device_code` returned when the sign-in was started.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

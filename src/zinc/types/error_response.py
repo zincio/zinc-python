@@ -12,7 +12,10 @@ class ErrorResponse(UniversalBaseModel):
     Wrapper for error responses.
     """
 
-    error: ErrorDetail
+    error: ErrorDetail = pydantic.Field()
+    """
+    What went wrong.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

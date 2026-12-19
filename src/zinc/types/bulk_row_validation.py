@@ -16,15 +16,50 @@ class BulkRowValidation(UniversalBaseModel):
     Zero-based row index in the uploaded file.
     """
 
-    ok: bool
-    errors: typing.Optional[typing.List[str]] = None
-    product_urls: typing.Optional[typing.List[str]] = None
-    quantities: typing.Optional[typing.List[int]] = None
-    recipient: typing.Optional[str] = None
-    destination: typing.Optional[str] = None
-    max_price: typing.Optional[int] = None
-    retailer_credentials_id: typing.Optional[str] = None
-    passthrough: typing.Optional[typing.Dict[str, typing.Any]] = None
+    ok: bool = pydantic.Field()
+    """
+    Whether the row can be placed as an order.
+    """
+
+    errors: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Why the row is invalid. Empty when `ok` is true.
+    """
+
+    product_urls: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Product URLs read from the row. Empty when the row could not be parsed.
+    """
+
+    quantities: typing.Optional[typing.List[int]] = pydantic.Field(default=None)
+    """
+    Quantity for each entry in `product_urls`, in the same order.
+    """
+
+    recipient: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Recipient's full name. Null when the row could not be parsed.
+    """
+
+    destination: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    City, state and postal code the order would ship to. Null when the row could not be parsed.
+    """
+
+    max_price: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    The row's price ceiling, in cents. Null when the row could not be parsed.
+    """
+
+    retailer_credentials_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Short ID of the saved retailer account the row would be placed on, if it names one.
+    """
+
+    passthrough: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Columns that don't map to an order field, returned as uploaded.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

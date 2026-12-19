@@ -14,7 +14,11 @@ class RetailerCheckResponse(UniversalBaseModel):
     Can Zinc buy from this store, and ship it where the caller wants?
     """
 
-    url: str
+    url: str = pydantic.Field()
+    """
+    The URL you asked about.
+    """
+
     domain: typing.Optional[str] = pydantic.Field(default=None)
     """
     Canonical registrable domain, or null if the URL has none.
@@ -40,13 +44,21 @@ class RetailerCheckResponse(UniversalBaseModel):
     Detected storefront platform, e.g. 'shopify'.
     """
 
-    checkout: typing.Optional[RetailerCheckCheckout] = None
+    checkout: typing.Optional[RetailerCheckCheckout] = pydantic.Field(default=None)
+    """
+    What the store needs at checkout. Null when not known.
+    """
+
     ships_to: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     Declared destination countries. Null means no claim either way — the order path enforces nothing, so do not read it as 'US only'.
     """
 
-    evidence: typing.Optional[RetailerCheckEvidence] = None
+    evidence: typing.Optional[RetailerCheckEvidence] = pydantic.Field(default=None)
+    """
+    Zinc's order history at this store. Null when there is none to report.
+    """
+
     support_detail: str = pydantic.Field()
     """
     What `support` means for this store, in prose, and whether to go ahead. Every orderable tier says so explicitly — `untested` in particular means 'never seen it, try anyway', which the tier name alone does not convey.

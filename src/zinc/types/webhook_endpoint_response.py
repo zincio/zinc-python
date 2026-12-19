@@ -12,8 +12,15 @@ class WebhookEndpointResponse(UniversalBaseModel):
     signs them. Both are null until registered.
     """
 
-    webhook_url: typing.Optional[str] = None
-    webhook_secret: typing.Optional[str] = None
+    webhook_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Where webhook events are sent. Null until you register a URL.
+    """
+
+    webhook_secret: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Secret used to sign webhook events, so you can verify them. Null until you register a URL.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -11,14 +11,25 @@ class SearchRefinementOption(UniversalBaseModel):
     One value of an Amazon search filter.
     """
 
-    name: typing.Optional[str] = None
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display name of the value.
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
     The filter term to apply: add it to the response's `rh`, comma-separated, and pass the result as `rh` on the next search.
     """
 
-    indent: typing.Optional[int] = None
-    checkbox: typing.Optional[bool] = None
+    indent: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Nesting level of the value within its group; 0 is the top level.
+    """
+
+    checkbox: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether Amazon shows the value as a checkbox.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

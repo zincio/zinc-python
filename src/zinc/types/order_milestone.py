@@ -13,11 +13,30 @@ class OrderMilestone(UniversalBaseModel):
     A single point on the customer-facing order timeline.
     """
 
-    type: OrderMilestoneType
-    label: str
-    occurred_at: dt.datetime
-    source: str
-    detail: typing.Optional[typing.Dict[str, typing.Any]] = None
+    type: OrderMilestoneType = pydantic.Field()
+    """
+    What happened.
+    """
+
+    label: str = pydantic.Field()
+    """
+    Human-readable name for the milestone, e.g. `Order confirmed`.
+    """
+
+    occurred_at: dt.datetime = pydantic.Field()
+    """
+    When it happened (UTC).
+    """
+
+    source: str = pydantic.Field()
+    """
+    Where the milestone came from: `order` (the order itself), `job` (placing it at the retailer), `tracking` (a tracking number was recorded) or `carrier_poll` (a carrier scan).
+    """
+
+    detail: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Extra information such as carrier, tracking number or location. Contents vary by `type`; null when there is none.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

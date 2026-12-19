@@ -10,7 +10,11 @@ from .case_message_response_author import CaseMessageResponseAuthor
 
 
 class CaseMessageResponse(UniversalBaseModel):
-    id: str
+    id: str = pydantic.Field()
+    """
+    Message ID.
+    """
+
     author: CaseMessageResponseAuthor = pydantic.Field()
     """
     `customer` (you or a teammate), `zinc` (our support team), or `system` (status changes, reopens, credits).
@@ -26,9 +30,20 @@ class CaseMessageResponse(UniversalBaseModel):
     True when the caller wrote this message.
     """
 
-    body: str
-    attachments: typing.Optional[typing.List[CaseAttachment]] = None
-    created_at: dt.datetime
+    body: str = pydantic.Field()
+    """
+    The message text.
+    """
+
+    attachments: typing.Optional[typing.List[CaseAttachment]] = pydantic.Field(default=None)
+    """
+    Files attached to the message.
+    """
+
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the message was sent (UTC).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

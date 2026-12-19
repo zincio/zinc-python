@@ -7,10 +7,26 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class CaseAttachment(UniversalBaseModel):
-    id: str
-    filename: str
-    content_type: str
-    size_bytes: int
+    id: str = pydantic.Field()
+    """
+    Attachment ID.
+    """
+
+    filename: str = pydantic.Field()
+    """
+    Original file name.
+    """
+
+    content_type: str = pydantic.Field()
+    """
+    MIME type, e.g. `image/jpeg`.
+    """
+
+    size_bytes: int = pydantic.Field()
+    """
+    File size in bytes.
+    """
+
     url: typing.Optional[str] = pydantic.Field(default=None)
     """
     Presigned download URL, valid for 7 days from the response. Re-fetch the case for a fresh one.

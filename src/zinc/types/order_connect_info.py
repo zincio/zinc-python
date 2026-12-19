@@ -23,20 +23,55 @@ class OrderConnectInfo(UniversalBaseModel):
     secured | captured | released | refunded | …
     """
 
-    secured_amount: typing.Optional[int] = None
+    secured_amount: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Amount held on the end-customer's card when the order was created.
+    """
+
     order_cost: typing.Optional[int] = pydantic.Field(default=None)
     """
     Actual order cost (goods) captured when the order is placed.
     """
 
-    customer_margin: typing.Optional[int] = None
-    zinc_fee: typing.Optional[int] = None
-    stripe_fee: typing.Optional[int] = None
-    final_charge: typing.Optional[int] = None
-    transfer_amount: typing.Optional[int] = None
-    payment_intent_id: typing.Optional[str] = None
-    connected_account_id: typing.Optional[str] = None
-    simulated: typing.Optional[bool] = None
+    customer_margin: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Your margin on the order.
+    """
+
+    zinc_fee: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Zinc's platform fee.
+    """
+
+    stripe_fee: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Stripe's processing fee on the charge.
+    """
+
+    final_charge: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Total charged to the end-customer: `order_cost` + `customer_margin` + `zinc_fee` + `stripe_fee`.
+    """
+
+    transfer_amount: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Amount transferred to your connected account.
+    """
+
+    payment_intent_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Stripe PaymentIntent ID (`pi_…`) for the charge.
+    """
+
+    connected_account_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Your Stripe connected account ID (`acct_…`).
+    """
+
+    simulated: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True for test-mode orders that never reached Stripe.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

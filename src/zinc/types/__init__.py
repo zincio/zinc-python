@@ -90,6 +90,9 @@ if typing.TYPE_CHECKING:
     from .order_usage import OrderUsage
     from .organization_wallet_summary import OrganizationWalletSummary
     from .payment_required_error_body import PaymentRequiredErrorBody
+    from .personalization_field import PersonalizationField
+    from .personalization_outcome import PersonalizationOutcome
+    from .personalization_outcome_status import PersonalizationOutcomeStatus
     from .product_condition import ProductCondition
     from .product_search_response import ProductSearchResponse
     from .product_search_result import ProductSearchResult
@@ -117,6 +120,7 @@ if typing.TYPE_CHECKING:
     from .return_request_status import ReturnRequestStatus
     from .return_request_summary import ReturnRequestSummary
     from .return_shipment_response import ReturnShipmentResponse
+    from .return_shipment_response_return_method import ReturnShipmentResponseReturnMethod
     from .sandbox_claim_response import SandboxClaimResponse
     from .sandbox_claim_summary import SandboxClaimSummary
     from .sandbox_key_create import SandboxKeyCreate
@@ -236,6 +240,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrderUsage": ".order_usage",
     "OrganizationWalletSummary": ".organization_wallet_summary",
     "PaymentRequiredErrorBody": ".payment_required_error_body",
+    "PersonalizationField": ".personalization_field",
+    "PersonalizationOutcome": ".personalization_outcome",
+    "PersonalizationOutcomeStatus": ".personalization_outcome_status",
     "ProductCondition": ".product_condition",
     "ProductSearchResponse": ".product_search_response",
     "ProductSearchResult": ".product_search_result",
@@ -263,6 +270,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReturnRequestStatus": ".return_request_status",
     "ReturnRequestSummary": ".return_request_summary",
     "ReturnShipmentResponse": ".return_shipment_response",
+    "ReturnShipmentResponseReturnMethod": ".return_shipment_response_return_method",
     "SandboxClaimResponse": ".sandbox_claim_response",
     "SandboxClaimSummary": ".sandbox_claim_summary",
     "SandboxKeyCreate": ".sandbox_key_create",
@@ -406,6 +414,9 @@ __all__ = [
     "OrderUsage",
     "OrganizationWalletSummary",
     "PaymentRequiredErrorBody",
+    "PersonalizationField",
+    "PersonalizationOutcome",
+    "PersonalizationOutcomeStatus",
     "ProductCondition",
     "ProductSearchResponse",
     "ProductSearchResult",
@@ -433,6 +444,7 @@ __all__ = [
     "ReturnRequestStatus",
     "ReturnRequestSummary",
     "ReturnShipmentResponse",
+    "ReturnShipmentResponseReturnMethod",
     "SandboxClaimResponse",
     "SandboxClaimSummary",
     "SandboxKeyCreate",

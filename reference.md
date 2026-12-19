@@ -62,7 +62,7 @@ client.orders.validate_bulk_upload()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -133,7 +133,7 @@ client.orders.list_bulk_uploads()
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` 
+**limit:** `typing.Optional[int]` — Number of batches to return
     
 </dd>
 </dl>
@@ -141,7 +141,7 @@ client.orders.list_bulk_uploads()
 <dl>
 <dd>
 
-**offset:** `typing.Optional[int]` 
+**offset:** `typing.Optional[int]` — Number of batches to skip
     
 </dd>
 </dl>
@@ -149,7 +149,7 @@ client.orders.list_bulk_uploads()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -232,7 +232,7 @@ client.orders.create_bulk_upload()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -305,7 +305,7 @@ client.orders.get_bulk_upload(
 <dl>
 <dd>
 
-**batch_id:** `str` 
+**batch_id:** `str` — Bulk-upload batch ID.
     
 </dd>
 </dl>
@@ -313,7 +313,7 @@ client.orders.get_bulk_upload(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -386,7 +386,7 @@ client.orders.download_bulk_results(
 <dl>
 <dd>
 
-**batch_id:** `str` 
+**batch_id:** `str` — Bulk-upload batch ID.
     
 </dd>
 </dl>
@@ -394,7 +394,7 @@ client.orders.download_bulk_results(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -601,7 +601,7 @@ client.orders.list_orders()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -681,7 +681,7 @@ client.orders.create_order(
 <dl>
 <dd>
 
-**products:** `typing.List[OrderProduct]` 
+**products:** `typing.List[OrderProduct]` — Products to buy in this order. At least one.
     
 </dd>
 </dl>
@@ -705,7 +705,7 @@ client.orders.create_order(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -981,7 +981,7 @@ client.orders.export_orders_csv()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -1120,7 +1120,7 @@ client.orders.get_order(
 <dl>
 <dd>
 
-**order_id:** `str` 
+**order_id:** `str` — Order ID.
     
 </dd>
 </dl>
@@ -1128,7 +1128,7 @@ client.orders.get_order(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -1206,7 +1206,7 @@ client.orders.get_order_timeline(
 <dl>
 <dd>
 
-**order_id:** `str` 
+**order_id:** `str` — Order ID.
     
 </dd>
 </dl>
@@ -1214,7 +1214,7 @@ client.orders.get_order_timeline(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -1295,7 +1295,7 @@ client.orders.cancel_order(
 <dl>
 <dd>
 
-**order_id:** `str` 
+**order_id:** `str` — Order ID.
     
 </dd>
 </dl>
@@ -1303,7 +1303,7 @@ client.orders.cancel_order(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -1497,7 +1497,7 @@ client.products.search_products(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -1595,7 +1595,7 @@ client.products.get_wishlist(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -1676,7 +1676,7 @@ client.products.get_product_offers(
 <dl>
 <dd>
 
-**product_id:** `str` 
+**product_id:** `str` — The retailer's product identifier, e.g. an Amazon ASIN.
     
 </dd>
 </dl>
@@ -1716,7 +1716,7 @@ client.products.get_product_offers(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -1821,7 +1821,7 @@ client.products.get_product_details(
 <dl>
 <dd>
 
-**product_id:** `str` 
+**product_id:** `str` — The retailer's product identifier, e.g. an Amazon ASIN.
     
 </dd>
 </dl>
@@ -1861,7 +1861,7 @@ client.products.get_product_details(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -1985,7 +1985,7 @@ client.search.search(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -2082,7 +2082,7 @@ client.managed_accounts.list_retailer_credentials()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -2163,7 +2163,7 @@ client.managed_accounts.create_retailer_credentials(
 <dl>
 <dd>
 
-**email:** `str` 
+**email:** `str` — Login email for the retailer account.
     
 </dd>
 </dl>
@@ -2171,7 +2171,7 @@ client.managed_accounts.create_retailer_credentials(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -2179,7 +2179,7 @@ client.managed_accounts.create_retailer_credentials(
 <dl>
 <dd>
 
-**password:** `typing.Optional[str]` 
+**password:** `typing.Optional[str]` — Login password for the retailer account. Never returned.
     
 </dd>
 </dl>
@@ -2211,7 +2211,7 @@ client.managed_accounts.create_retailer_credentials(
 <dl>
 <dd>
 
-**retailer_config:** `typing.Optional[typing.Dict[str, typing.Any]]` 
+**retailer_config:** `typing.Optional[typing.Dict[str, typing.Any]]` — Retailer-specific settings for the account.
     
 </dd>
 </dl>
@@ -2293,7 +2293,7 @@ client.managed_accounts.update_retailer_credentials(
 <dl>
 <dd>
 
-**short_id:** `str` 
+**short_id:** `str` — Short ID of the saved account (`zn_acct_…`).
     
 </dd>
 </dl>
@@ -2301,7 +2301,7 @@ client.managed_accounts.update_retailer_credentials(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -2309,7 +2309,7 @@ client.managed_accounts.update_retailer_credentials(
 <dl>
 <dd>
 
-**email:** `typing.Optional[str]` 
+**email:** `typing.Optional[str]` — New login email. Omit to keep the current one.
     
 </dd>
 </dl>
@@ -2317,7 +2317,7 @@ client.managed_accounts.update_retailer_credentials(
 <dl>
 <dd>
 
-**password:** `typing.Optional[str]` 
+**password:** `typing.Optional[str]` — New login password. Omit to keep the current one.
     
 </dd>
 </dl>
@@ -2325,7 +2325,7 @@ client.managed_accounts.update_retailer_credentials(
 <dl>
 <dd>
 
-**retailer:** `typing.Optional[str]` 
+**retailer:** `typing.Optional[str]` — New retailer, e.g. `amazon`. Omit to keep the current one.
     
 </dd>
 </dl>
@@ -2333,7 +2333,7 @@ client.managed_accounts.update_retailer_credentials(
 <dl>
 <dd>
 
-**totp_secret:** `typing.Optional[str]` 
+**totp_secret:** `typing.Optional[str]` — New two-factor (TOTP) secret. Omit to keep the current one.
     
 </dd>
 </dl>
@@ -2431,7 +2431,7 @@ client.managed_accounts.delete_retailer_credentials(
 <dl>
 <dd>
 
-**short_id:** `str` 
+**short_id:** `str` — Short ID of the saved account (`zn_acct_…`).
     
 </dd>
 </dl>
@@ -2439,7 +2439,7 @@ client.managed_accounts.delete_retailer_credentials(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -2548,7 +2548,7 @@ client.agent.create_mpp_order(
 <dl>
 <dd>
 
-**products:** `typing.List[OrderProduct]` 
+**products:** `typing.List[OrderProduct]` — Products to buy in this order. At least one.
     
 </dd>
 </dl>
@@ -2556,7 +2556,7 @@ client.agent.create_mpp_order(
 <dl>
 <dd>
 
-**shipping_address:** `Address` 
+**shipping_address:** `Address` — Where to ship the order.
     
 </dd>
 </dl>
@@ -2580,7 +2580,7 @@ client.agent.create_mpp_order(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Payment credential answering the 402 challenge. Omit it on the first request.
     
 </dd>
 </dl>
@@ -3296,7 +3296,7 @@ client.returns.list_return_requests()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -3362,7 +3362,7 @@ client.returns.create_return_request(
 <dl>
 <dd>
 
-**order_id:** `str` 
+**order_id:** `str` — The order the items came from.
     
 </dd>
 </dl>
@@ -3378,7 +3378,7 @@ client.returns.create_return_request(
 <dl>
 <dd>
 
-**reason:** `ReturnRequestReason` 
+**reason:** `ReturnRequestReason` — Why the items are going back. `not_delivered` isn't filed with the retailer, since there is nothing to send back: the return is denied at once and a `not_received` support case is opened on the order to look into the delivery (or the order's open case is noted). Its items stay returnable if the package arrives later.
     
 </dd>
 </dl>
@@ -3386,7 +3386,7 @@ client.returns.create_return_request(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -3394,7 +3394,7 @@ client.returns.create_return_request(
 <dl>
 <dd>
 
-**notes:** `typing.Optional[str]` 
+**notes:** `typing.Optional[str]` — Anything that helps explain the return, up to 2,000 characters.
     
 </dd>
 </dl>
@@ -3453,7 +3453,7 @@ client.returns.get_return_request(
 <dl>
 <dd>
 
-**return_request_id:** `str` 
+**return_request_id:** `str` — Return ID.
     
 </dd>
 </dl>
@@ -3461,7 +3461,7 @@ client.returns.get_return_request(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -3533,7 +3533,7 @@ client.cases.list_cases()
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` 
+**limit:** `typing.Optional[int]` — Number of cases to return
     
 </dd>
 </dl>
@@ -3541,7 +3541,7 @@ client.cases.list_cases()
 <dl>
 <dd>
 
-**offset:** `typing.Optional[int]` 
+**offset:** `typing.Optional[int]` — Number of cases to skip
     
 </dd>
 </dl>
@@ -3549,7 +3549,7 @@ client.cases.list_cases()
 <dl>
 <dd>
 
-**status:** `typing.Optional[CaseStatus]` 
+**status:** `typing.Optional[CaseStatus]` — Filter by case status
     
 </dd>
 </dl>
@@ -3557,7 +3557,7 @@ client.cases.list_cases()
 <dl>
 <dd>
 
-**reason:** `typing.Optional[CaseReason]` 
+**reason:** `typing.Optional[CaseReason]` — Filter by case reason
     
 </dd>
 </dl>
@@ -3565,7 +3565,7 @@ client.cases.list_cases()
 <dl>
 <dd>
 
-**order_id:** `typing.Optional[str]` 
+**order_id:** `typing.Optional[str]` — Only cases on this order
     
 </dd>
 </dl>
@@ -3581,7 +3581,7 @@ client.cases.list_cases()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -3661,7 +3661,7 @@ client.cases.create_case(
 <dl>
 <dd>
 
-**order_id:** `str` 
+**order_id:** `str` — The order the case is about.
     
 </dd>
 </dl>
@@ -3669,7 +3669,7 @@ client.cases.create_case(
 <dl>
 <dd>
 
-**reason:** `CaseReason` 
+**reason:** `CaseReason` — What the case is about. `return` also needs `return_request_id`.
     
 </dd>
 </dl>
@@ -3677,7 +3677,7 @@ client.cases.create_case(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -3685,7 +3685,7 @@ client.cases.create_case(
 <dl>
 <dd>
 
-**body:** `typing.Optional[str]` 
+**body:** `typing.Optional[str]` — Your message to Zinc support.
     
 </dd>
 </dl>
@@ -3693,7 +3693,7 @@ client.cases.create_case(
 <dl>
 <dd>
 
-**return_request_id:** `typing.Optional[str]` 
+**return_request_id:** `typing.Optional[str]` — The return the case is about. Only with `reason=return`.
     
 </dd>
 </dl>
@@ -3701,7 +3701,7 @@ client.cases.create_case(
 <dl>
 <dd>
 
-**files:** `typing.Optional[typing.List[core.File]]` 
+**files:** `typing.Optional[typing.List[core.File]]` — Files to attach: up to 5, as JPEG, PNG, WebP, HEIC or PDF, 25 MB each.
     
 </dd>
 </dl>
@@ -3774,7 +3774,7 @@ client.cases.get_case(
 <dl>
 <dd>
 
-**case_id:** `str` 
+**case_id:** `str` — Case ID.
     
 </dd>
 </dl>
@@ -3782,7 +3782,7 @@ client.cases.get_case(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -3858,7 +3858,7 @@ client.cases.post_case_message(
 <dl>
 <dd>
 
-**case_id:** `str` 
+**case_id:** `str` — Case ID.
     
 </dd>
 </dl>
@@ -3866,7 +3866,7 @@ client.cases.post_case_message(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -3874,7 +3874,7 @@ client.cases.post_case_message(
 <dl>
 <dd>
 
-**body:** `typing.Optional[str]` 
+**body:** `typing.Optional[str]` — Your message to Zinc support.
     
 </dd>
 </dl>
@@ -3882,7 +3882,7 @@ client.cases.post_case_message(
 <dl>
 <dd>
 
-**files:** `typing.Optional[typing.List[core.File]]` 
+**files:** `typing.Optional[typing.List[core.File]]` — Files to attach: up to 5, as JPEG, PNG, WebP, HEIC or PDF, 25 MB each.
     
 </dd>
 </dl>
@@ -3955,7 +3955,7 @@ client.cases.close_case(
 <dl>
 <dd>
 
-**case_id:** `str` 
+**case_id:** `str` — Case ID.
     
 </dd>
 </dl>
@@ -3963,7 +3963,7 @@ client.cases.close_case(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -4256,7 +4256,7 @@ client.usage.get_my_usage()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -4345,7 +4345,7 @@ client.wallet.get_wallet()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -4429,7 +4429,7 @@ client.wallet.get_transactions()
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` 
+**limit:** `typing.Optional[int]` — Number of transactions to return
     
 </dd>
 </dl>
@@ -4437,7 +4437,7 @@ client.wallet.get_transactions()
 <dl>
 <dd>
 
-**offset:** `typing.Optional[int]` 
+**offset:** `typing.Optional[int]` — Number of transactions to skip
     
 </dd>
 </dl>
@@ -4445,7 +4445,7 @@ client.wallet.get_transactions()
 <dl>
 <dd>
 
-**type:** `typing.Optional[typing.List[TransactionType]]` 
+**type:** `typing.Optional[typing.List[TransactionType]]` — Filter by transaction type. Repeat to ask for several.
     
 </dd>
 </dl>
@@ -4453,7 +4453,7 @@ client.wallet.get_transactions()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -4531,7 +4531,7 @@ client.wallet.get_transaction(
 <dl>
 <dd>
 
-**transaction_id:** `str` 
+**transaction_id:** `str` — Transaction ID.
     
 </dd>
 </dl>
@@ -4539,7 +4539,7 @@ client.wallet.get_transaction(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -4748,7 +4748,7 @@ client.tracking.get_public_tracking(
 <dl>
 <dd>
 
-**order_id:** `str` 
+**order_id:** `str` — Order ID.
     
 </dd>
 </dl>
@@ -4900,7 +4900,7 @@ client.sandbox.claim_sandbox(
 <dl>
 <dd>
 
-**token:** `str` 
+**token:** `str` — The claim token from the claim URL.
     
 </dd>
 </dl>
@@ -4908,7 +4908,7 @@ client.sandbox.claim_sandbox(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -4989,7 +4989,7 @@ client.sandbox.get_sandbox_status()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -5130,7 +5130,7 @@ client.device.create_device_code(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Optional. Your sandbox key, as `Bearer zn_test_…`, to move its orders onto the account that approves.
     
 </dd>
 </dl>
@@ -5212,7 +5212,7 @@ client.device.describe_device_code(
 <dl>
 <dd>
 
-**user_code:** `str` 
+**user_code:** `str` — The code shown to the person approving the sign-in.
     
 </dd>
 </dl>
@@ -5287,7 +5287,7 @@ client.device.decide_device_code(
 <dl>
 <dd>
 
-**user_code:** `str` 
+**user_code:** `str` — The code shown to the person approving the sign-in.
     
 </dd>
 </dl>
@@ -5295,7 +5295,7 @@ client.device.decide_device_code(
 <dl>
 <dd>
 
-**granted:** `bool` 
+**granted:** `bool` — True to approve the sign-in, false to deny it.
     
 </dd>
 </dl>
@@ -5303,7 +5303,7 @@ client.device.decide_device_code(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -5362,7 +5362,7 @@ client.device.redeem_device_code(
 <dl>
 <dd>
 
-**device_code:** `str` 
+**device_code:** `str` — The `device_code` returned when the sign-in was started.
     
 </dd>
 </dl>
@@ -5435,7 +5435,7 @@ client.webhooks.get_webhook_endpoint()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -5521,7 +5521,7 @@ client.webhooks.set_webhook_endpoint(
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>
@@ -5595,7 +5595,7 @@ client.webhooks.clear_webhook_endpoint()
 <dl>
 <dd>
 
-**authorization:** `typing.Optional[str]` 
+**authorization:** `typing.Optional[str]` — Your API key, as `Bearer YOUR_API_KEY`.
     
 </dd>
 </dl>

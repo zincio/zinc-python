@@ -62,6 +62,7 @@ class SearchClient:
             Return at most this many results (1-50). One search is one billed call either way.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -148,6 +149,7 @@ class AsyncSearchClient:
             Return at most this many results (1-50). One search is one billed call either way.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

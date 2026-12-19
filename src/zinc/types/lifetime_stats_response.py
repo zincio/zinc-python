@@ -20,11 +20,34 @@ class LifetimeStatsResponse(UniversalBaseModel):
     ``combined`` is the convenience sum of both.
     """
 
-    orders_successful: int
-    gmv_cents: int
-    v2as_of: typing_extensions.Annotated[dt.datetime, FieldMetadata(alias="v2_as_of"), pydantic.Field(alias="v2_as_of")]
-    v1: LifetimeV1Stats
-    combined: LifetimeTotals
+    orders_successful: int = pydantic.Field()
+    """
+    Orders successfully placed through the current (v2) API.
+    """
+
+    gmv_cents: int = pydantic.Field()
+    """
+    Total value of those orders, in cents.
+    """
+
+    v2as_of: typing_extensions.Annotated[
+        dt.datetime,
+        FieldMetadata(alias="v2_as_of"),
+        pydantic.Field(alias="v2_as_of", description="When the v2 figures were computed (UTC)."),
+    ]
+    """
+    When the v2 figures were computed (UTC).
+    """
+
+    v1: LifetimeV1Stats = pydantic.Field()
+    """
+    All-time totals from the legacy v1 API.
+    """
+
+    combined: LifetimeTotals = pydantic.Field()
+    """
+    v1 and v2 totals added together.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

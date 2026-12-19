@@ -53,6 +53,7 @@ class RawReturnsClient:
             Filter by return status
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -120,15 +121,19 @@ class RawReturnsClient:
         Parameters
         ----------
         order_id : str
+            The order the items came from.
 
         items : typing.Sequence[ReturnRequestItem]
             Per-product lines being returned
 
         reason : ReturnRequestReason
+            Why the items are going back. `not_delivered` isn't filed with the retailer, since there is nothing to send back: the return is denied at once and a `not_received` support case is opened on the order to look into the delivery (or the order's open case is noted). Its items stay returnable if the package arrives later.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         notes : typing.Optional[str]
+            Anything that helps explain the return, up to 2,000 characters.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -208,8 +213,10 @@ class RawReturnsClient:
         Parameters
         ----------
         return_request_id : str
+            Return ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -288,6 +295,7 @@ class AsyncRawReturnsClient:
             Filter by return status
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -355,15 +363,19 @@ class AsyncRawReturnsClient:
         Parameters
         ----------
         order_id : str
+            The order the items came from.
 
         items : typing.Sequence[ReturnRequestItem]
             Per-product lines being returned
 
         reason : ReturnRequestReason
+            Why the items are going back. `not_delivered` isn't filed with the retailer, since there is nothing to send back: the return is denied at once and a `not_received` support case is opened on the order to look into the delivery (or the order's open case is noted). Its items stay returnable if the package arrives later.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         notes : typing.Optional[str]
+            Anything that helps explain the return, up to 2,000 characters.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -443,8 +455,10 @@ class AsyncRawReturnsClient:
         Parameters
         ----------
         return_request_id : str
+            Return ID.
 
         authorization : typing.Optional[str]
+            Your API key, as `Bearer YOUR_API_KEY`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

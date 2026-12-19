@@ -12,10 +12,25 @@ class PublicTrackingItem(UniversalBaseModel):
     An ordered item shown on the public tracking page.
     """
 
-    url: str
-    quantity: int
-    variant: typing.Optional[typing.List[typing.Any]] = None
-    status: OrderItemStatus
+    url: str = pydantic.Field()
+    """
+    Product page URL.
+    """
+
+    quantity: int = pydantic.Field()
+    """
+    Number of units ordered.
+    """
+
+    variant: typing.Optional[typing.List[typing.Any]] = pydantic.Field(default=None)
+    """
+    The product options ordered, such as color or size. Null when none were given.
+    """
+
+    status: OrderItemStatus = pydantic.Field()
+    """
+    Current status of this item.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

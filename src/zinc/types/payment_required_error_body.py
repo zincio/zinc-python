@@ -8,7 +8,11 @@ from .error_detail import ErrorDetail
 
 
 class PaymentRequiredErrorBody(UniversalBaseModel):
-    error: ErrorDetail
+    error: ErrorDetail = pydantic.Field()
+    """
+    What went wrong.
+    """
+
     detail: str = pydantic.Field()
     """
     Same text as `error.message`, kept for clients that read it. Prefer `error`.

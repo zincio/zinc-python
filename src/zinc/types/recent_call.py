@@ -11,12 +11,35 @@ class RecentCall(UniversalBaseModel):
     A single data-API call, for the "recent activity" table.
     """
 
-    endpoint: str
-    at: str
-    query: typing.Optional[str] = None
-    result_count: typing.Optional[int] = None
-    retailer: typing.Optional[str] = None
-    product_id: typing.Optional[str] = None
+    endpoint: str = pydantic.Field()
+    """
+    Which data endpoint was called: one of the keys of `metrics`.
+    """
+
+    at: str = pydantic.Field()
+    """
+    When the call was made (UTC).
+    """
+
+    query: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The search text, on search calls.
+    """
+
+    result_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of results returned, when recorded.
+    """
+
+    retailer: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The retailer the call was for.
+    """
+
+    product_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The product looked up, on product calls.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

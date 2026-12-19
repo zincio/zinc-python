@@ -11,8 +11,15 @@ class ReturnRequestItem(UniversalBaseModel):
     A single product line on a return — which order item, how many.
     """
 
-    order_item_id: str
-    quantity: int
+    order_item_id: str = pydantic.Field()
+    """
+    ID of the order item being returned, from the order's `items[].id`.
+    """
+
+    quantity: int = pydantic.Field()
+    """
+    Number of units being returned.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -8,7 +8,10 @@ from .validation_error_field import ValidationErrorField
 
 
 class ValidationErrorDetails(UniversalBaseModel):
-    errors: typing.List[ValidationErrorField]
+    errors: typing.List[ValidationErrorField] = pydantic.Field()
+    """
+    One entry per rejected input.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

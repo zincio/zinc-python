@@ -12,14 +12,46 @@ from .return_shipment_response import ReturnShipmentResponse
 
 
 class ReturnRequestResponse(UniversalBaseModel):
-    id: str
-    order_id: str
-    status: ReturnRequestStatus
-    reason: ReturnRequestReason
-    notes: typing.Optional[str] = None
-    resolution_notes: typing.Optional[str] = None
-    items: typing.Optional[typing.List[ReturnRequestItem]] = None
-    label_urls: typing.Optional[typing.List[str]] = None
+    id: str = pydantic.Field()
+    """
+    Return ID.
+    """
+
+    order_id: str = pydantic.Field()
+    """
+    The order the items came from.
+    """
+
+    status: ReturnRequestStatus = pydantic.Field()
+    """
+    `open`: under review. `approved`: accepted. `denied`: declined. `credited`: you were given wallet credit instead of sending the item back.
+    """
+
+    reason: ReturnRequestReason = pydantic.Field()
+    """
+    Why the items are being returned.
+    """
+
+    notes: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The notes you sent with the return request.
+    """
+
+    resolution_notes: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Zinc's explanation of the outcome, if any.
+    """
+
+    items: typing.Optional[typing.List[ReturnRequestItem]] = pydantic.Field(default=None)
+    """
+    The order items being returned, with quantities.
+    """
+
+    label_urls: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Links to every return shipping label on this return. Empty until labels are available.
+    """
+
     merchant_return_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Deprecated: the first shipment's `merchant_return_id`. A return can have several shipments; read `shipments` instead.
@@ -27,7 +59,7 @@ class ReturnRequestResponse(UniversalBaseModel):
 
     shipments: typing.Optional[typing.List[ReturnShipmentResponse]] = pydantic.Field(default=None)
     """
-    One entry per package going back to the retailer, each with its own return ID, label and tracking. A return spanning several retailer orders has several; most have one. Empty until the return is filed.
+    One entry per package going back to the retailer, each with its own return ID, label and tracking. A return spanning several retailer orders has several; most have one. Empty until the return is filed, and on a return approved as a refund without sending the item back (`resolution_notes` says so).
     """
 
     credited_amount: typing.Optional[int] = pydantic.Field(default=None)
@@ -35,8 +67,15 @@ class ReturnRequestResponse(UniversalBaseModel):
     Total wallet credit issued for this return, in cents. 0 until a credit is issued (and on returns resolved without one). Credits are append-only, so this is the running total across every credit and reversal on the return, not the last one.
     """
 
-    created_at: dt.datetime
-    updated_at: dt.datetime
+    created_at: dt.datetime = pydantic.Field()
+    """
+    When the return was opened (UTC).
+    """
+
+    updated_at: dt.datetime = pydantic.Field()
+    """
+    When the return was last updated (UTC).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
