@@ -57,7 +57,7 @@ class TrackingNumberResponse(UniversalBaseModel):
 
     delivery_proof_url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    URL of the proof-of-delivery photo, when the retailer provided one. Only available on orders placed with a managed account; delivery photos can't be pulled from carriers (USPS, UPS, etc.) for privacy reasons, so the retailer must supply it. Typically appears once the shipment is delivered; null when none is available.
+    URL of the proof-of-delivery photo, when the retailer provided one. Only available on orders placed with a managed account; delivery photos can't be pulled from carriers (USPS, UPS, etc.) for privacy reasons, so the retailer must supply it. Typically appears once the shipment is delivered, and may appear after the `order.delivered` webhook; null when none is available. The link is long-lived and needs no API key, so treat it as private.
     """
 
     checkpoints: typing.Optional[typing.List[TrackingCheckpointResponse]] = pydantic.Field(default=None)

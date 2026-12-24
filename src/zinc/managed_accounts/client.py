@@ -88,6 +88,7 @@ class ManagedAccountsClient:
         card_number: typing.Optional[str] = OMIT,
         retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         account_type: typing.Optional[CredentialAccountType] = OMIT,
+        proxy_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RetailerCredentialsResponse:
         """
@@ -127,6 +128,9 @@ class ManagedAccountsClient:
         account_type : typing.Optional[CredentialAccountType]
             `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
 
+        proxy_url : typing.Optional[str]
+            Your own proxy for orders on this account, as `scheme://[user:pass@]host:port` with scheme `http` or `socks5`. The host must be publicly reachable, and the username and password must not contain `&`, `%`, `\\` or whitespace. When the host is an IP address, each job checks that its traffic leaves from that same IP, so a gateway that rotates exit IPs must be given by hostname. Without a proxy, orders use Zinc's proxies.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -155,6 +159,7 @@ class ManagedAccountsClient:
             card_number=card_number,
             retailer_config=retailer_config,
             account_type=account_type,
+            proxy_url=proxy_url,
             request_options=request_options,
         )
         return _response.data
@@ -171,6 +176,7 @@ class ManagedAccountsClient:
         card_number: typing.Optional[str] = OMIT,
         retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         account_type: typing.Optional[CredentialAccountType] = OMIT,
+        proxy_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RetailerCredentialsResponse:
         """
@@ -206,6 +212,9 @@ class ManagedAccountsClient:
         account_type : typing.Optional[CredentialAccountType]
             `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. Omit to keep the current type. Moving the account to a storefront without business accounts resets it to `personal`.
 
+        proxy_url : typing.Optional[str]
+            Your own proxy for orders on this account, as `scheme://[user:pass@]host:port` with scheme `http` or `socks5`. The host must be publicly reachable, and the username and password must not contain `&`, `%`, `\\` or whitespace. When the host is an IP address, each job checks that its traffic leaves from that same IP, so a gateway that rotates exit IPs must be given by hostname. Without a proxy, orders use Zinc's proxies. Omit or null to keep the current proxy; an empty string removes it.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -235,6 +244,7 @@ class ManagedAccountsClient:
             card_number=card_number,
             retailer_config=retailer_config,
             account_type=account_type,
+            proxy_url=proxy_url,
             request_options=request_options,
         )
         return _response.data
@@ -365,6 +375,7 @@ class AsyncManagedAccountsClient:
         card_number: typing.Optional[str] = OMIT,
         retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         account_type: typing.Optional[CredentialAccountType] = OMIT,
+        proxy_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RetailerCredentialsResponse:
         """
@@ -404,6 +415,9 @@ class AsyncManagedAccountsClient:
         account_type : typing.Optional[CredentialAccountType]
             `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com.
 
+        proxy_url : typing.Optional[str]
+            Your own proxy for orders on this account, as `scheme://[user:pass@]host:port` with scheme `http` or `socks5`. The host must be publicly reachable, and the username and password must not contain `&`, `%`, `\\` or whitespace. When the host is an IP address, each job checks that its traffic leaves from that same IP, so a gateway that rotates exit IPs must be given by hostname. Without a proxy, orders use Zinc's proxies.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -440,6 +454,7 @@ class AsyncManagedAccountsClient:
             card_number=card_number,
             retailer_config=retailer_config,
             account_type=account_type,
+            proxy_url=proxy_url,
             request_options=request_options,
         )
         return _response.data
@@ -456,6 +471,7 @@ class AsyncManagedAccountsClient:
         card_number: typing.Optional[str] = OMIT,
         retailer_config: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         account_type: typing.Optional[CredentialAccountType] = OMIT,
+        proxy_url: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RetailerCredentialsResponse:
         """
@@ -490,6 +506,9 @@ class AsyncManagedAccountsClient:
 
         account_type : typing.Optional[CredentialAccountType]
             `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. Omit to keep the current type. Moving the account to a storefront without business accounts resets it to `personal`.
+
+        proxy_url : typing.Optional[str]
+            Your own proxy for orders on this account, as `scheme://[user:pass@]host:port` with scheme `http` or `socks5`. The host must be publicly reachable, and the username and password must not contain `&`, `%`, `\\` or whitespace. When the host is an IP address, each job checks that its traffic leaves from that same IP, so a gateway that rotates exit IPs must be given by hostname. Without a proxy, orders use Zinc's proxies. Omit or null to keep the current proxy; an empty string removes it.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -528,6 +547,7 @@ class AsyncManagedAccountsClient:
             card_number=card_number,
             retailer_config=retailer_config,
             account_type=account_type,
+            proxy_url=proxy_url,
             request_options=request_options,
         )
         return _response.data

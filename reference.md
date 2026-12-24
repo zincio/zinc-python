@@ -793,7 +793,7 @@ client.orders.create_order(
 <dl>
 <dd>
 
-**fulfillment:** `typing.Optional[FulfillmentPreferences]` — Loosen the order's strict-by-default rules. Omit for today's behaviour: any rule that can't be met fails the order. Set a rule (`gift`, `items`, `quantity`) to `best_effort` to have the order placed anyway; anything left unset stays strict. Whatever was relaxed is reported back in `fulfillment.concessions` on the order. `max_price` is never relaxed. `excluded_merchants`, `included_merchants` and `first_party_only` tighten instead: which merchants this order may be bought from. `shipping` picks a preferred delivery speed.
+**fulfillment:** `typing.Optional[FulfillmentPreferences]` — Loosen the order's strict-by-default rules. Omit for today's behaviour: any rule that can't be met fails the order. Set a rule (`gift`, `items`, `quantity`) to `best_effort` to have the order placed anyway; anything left unset stays strict. Whatever was relaxed is reported back in `fulfillment.concessions` on the order. `max_price` is never relaxed. `excluded_merchants`, `included_merchants` and `first_party_only` tighten instead: which merchants this order may be bought from. `require_prime: false` lets an Amazon Business order buy a non-Prime offer. `shipping` picks a preferred delivery speed.
     
 </dd>
 </dl>
@@ -2227,6 +2227,14 @@ client.managed_accounts.create_retailer_credentials(
 <dl>
 <dd>
 
+**proxy_url:** `typing.Optional[str]` — Your own proxy for orders on this account, as `scheme://[user:pass@]host:port` with scheme `http` or `socks5`. The host must be publicly reachable, and the username and password must not contain `&`, `%`, `\` or whitespace. When the host is an IP address, each job checks that its traffic leaves from that same IP, so a gateway that rotates exit IPs must be given by hostname. Without a proxy, orders use Zinc's proxies.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -2358,6 +2366,14 @@ client.managed_accounts.update_retailer_credentials(
 <dd>
 
 **account_type:** `typing.Optional[CredentialAccountType]` — `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. Omit to keep the current type. Moving the account to a storefront without business accounts resets it to `personal`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**proxy_url:** `typing.Optional[str]` — Your own proxy for orders on this account, as `scheme://[user:pass@]host:port` with scheme `http` or `socks5`. The host must be publicly reachable, and the username and password must not contain `&`, `%`, `\` or whitespace. When the host is an IP address, each job checks that its traffic leaves from that same IP, so a gateway that rotates exit IPs must be given by hostname. Without a proxy, orders use Zinc's proxies. Omit or null to keep the current proxy; an empty string removes it.
     
 </dd>
 </dl>
@@ -2676,7 +2692,7 @@ client.agent.create_mpp_order(
 <dl>
 <dd>
 
-**fulfillment:** `typing.Optional[FulfillmentPreferences]` — Loosen the order's strict-by-default rules. Omit for today's behaviour: any rule that can't be met fails the order. Set a rule (`gift`, `items`, `quantity`) to `best_effort` to have the order placed anyway; anything left unset stays strict. Whatever was relaxed is reported back in `fulfillment.concessions` on the order. `max_price` is never relaxed. `excluded_merchants`, `included_merchants` and `first_party_only` tighten instead: which merchants this order may be bought from. `shipping` picks a preferred delivery speed.
+**fulfillment:** `typing.Optional[FulfillmentPreferences]` — Loosen the order's strict-by-default rules. Omit for today's behaviour: any rule that can't be met fails the order. Set a rule (`gift`, `items`, `quantity`) to `best_effort` to have the order placed anyway; anything left unset stays strict. Whatever was relaxed is reported back in `fulfillment.concessions` on the order. `max_price` is never relaxed. `excluded_merchants`, `included_merchants` and `first_party_only` tighten instead: which merchants this order may be bought from. `require_prime: false` lets an Amazon Business order buy a non-Prime offer. `shipping` picks a preferred delivery speed.
     
 </dd>
 </dl>

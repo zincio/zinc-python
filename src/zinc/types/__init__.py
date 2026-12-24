@@ -60,7 +60,6 @@ if typing.TYPE_CHECKING:
     from .lifetime_v1stats_source import LifetimeV1StatsSource
     from .line_rejection import LineRejection
     from .margin_spec import MarginSpec
-    from .order_buying_account import OrderBuyingAccount
     from .order_cancellation_response import OrderCancellationResponse
     from .order_cancellation_status import OrderCancellationStatus
     from .order_cart_item import OrderCartItem
@@ -212,7 +211,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LifetimeV1StatsSource": ".lifetime_v1stats_source",
     "LineRejection": ".line_rejection",
     "MarginSpec": ".margin_spec",
-    "OrderBuyingAccount": ".order_buying_account",
     "OrderCancellationResponse": ".order_cancellation_response",
     "OrderCancellationStatus": ".order_cancellation_status",
     "OrderCartItem": ".order_cart_item",
@@ -386,7 +384,6 @@ __all__ = [
     "LifetimeV1StatsSource",
     "LineRejection",
     "MarginSpec",
-    "OrderBuyingAccount",
     "OrderCancellationResponse",
     "OrderCancellationStatus",
     "OrderCartItem",

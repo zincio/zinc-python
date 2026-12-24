@@ -7,7 +7,6 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .case_summary import CaseSummary
 from .customer_notification_status import CustomerNotificationStatus
-from .order_buying_account import OrderBuyingAccount
 from .order_cancellation_response import OrderCancellationResponse
 from .order_connect_info import OrderConnectInfo
 from .order_fulfillment import OrderFulfillment
@@ -82,16 +81,6 @@ class OrderResponse(UniversalBaseModel):
     retailer_credentials_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Short ID (`zn_acct_…`) of your own saved retailer account the order was placed on. Null when it was placed on a Zinc account.
-    """
-
-    retailer_credentials_uuid: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Internal ID of the retailer account. Zinc staff only; null for everyone else.
-    """
-
-    buying_account: typing.Optional[OrderBuyingAccount] = pydantic.Field(default=None)
-    """
-    The retailer login the order was placed from. Zinc staff only; null for everyone else.
     """
 
     job_result: typing.Optional[OrderJobResult] = pydantic.Field(default=None)

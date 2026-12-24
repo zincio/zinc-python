@@ -39,12 +39,17 @@ class OrderFulfillment(UniversalBaseModel):
 
     included_merchants: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Only buy this order from these merchants: same entry format as `excluded_merchants`, at most 20 entries. Offers from any other merchant are skipped; if none of the listed merchants has a qualifying offer the item fails as unavailable. Exclusions still win: a merchant on both lists, or on your account's blocklist, is never used. Other offer rules (condition, delivery time, the price cap; on Amazon Business also Prime unless it's the Buy Box) still apply. Ignored when `first_party_only` is set. Applied to Amazon Business orders, Amazon orders placed with `retailer_credentials_id`, and Walmart orders; ignored elsewhere.
+    Only buy this order from these merchants: same entry format as `excluded_merchants`, at most 20 entries. Offers from any other merchant are skipped; if none of the listed merchants has a qualifying offer the item fails as unavailable. Exclusions still win: a merchant on both lists, or on your account's blocklist, is never used. Other offer rules (condition, delivery time, the price cap; on Amazon Business also Prime unless it's the Buy Box or `require_prime` is `false`) still apply. Ignored when `first_party_only` is set. Applied to Amazon Business orders, Amazon orders placed with `retailer_credentials_id`, and Walmart orders; ignored elsewhere.
     """
 
     first_party_only: typing.Optional[bool] = pydantic.Field(default=None)
     """
     `true`: only buy offers sold by the retailer itself (Amazon on Amazon, Walmart.com on Walmart), skipping every third-party seller (including ones fulfilled by the retailer) and Amazon's cross-border, used/returns, pharmacy and gift-card stores. If the retailer doesn't sell the item the item fails as unavailable. Takes the place of every merchant list: `included_merchants`, `excluded_merchants` and any blocklist on your account are not applied to this order. Applied to Amazon Business orders, Amazon orders placed with `retailer_credentials_id`, and Walmart orders; ignored elsewhere.
+    """
+
+    require_prime: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    `false`: also consider offers that aren't Prime (shipped by the seller rather than fulfilled by Amazon). The Buy Box offer is still preferred when it qualifies, whether or not it's Prime; otherwise the cheapest qualifying offer is bought. Condition, merchant, delivery-time and `max_price` rules still apply, and a non-Prime seller's shipping counts toward `max_price`. Omit (or `true`) to require Prime, falling back to a non-Prime Buy Box offer only when no Prime offer qualifies. Applied to Amazon Business orders; ignored elsewhere.
     """
 
     shipping: typing.Optional[ShippingSpeed] = pydantic.Field(default=None)

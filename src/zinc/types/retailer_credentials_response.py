@@ -88,6 +88,11 @@ class RetailerCredentialsResponse(UniversalBaseModel):
     Email address to forward retailer emails to for verification and 2FA code extraction.
     """
 
+    proxy_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Your proxy for this account, with any password shown as `***`. Null when orders use Zinc's proxies.
+    """
+
     created_at: dt.datetime = pydantic.Field()
     """
     When the account was saved (UTC).
