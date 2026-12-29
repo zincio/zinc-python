@@ -6,6 +6,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .carrier import Carrier
+from .return_request_item import ReturnRequestItem
 from .return_shipment_response_return_method import ReturnShipmentResponseReturnMethod
 
 
@@ -53,6 +54,11 @@ class ReturnShipmentResponse(UniversalBaseModel):
     dropoff_by: typing.Optional[dt.date] = pydantic.Field(default=None)
     """
     The last day to drop off a `qr_dropoff` package.
+    """
+
+    items: typing.Optional[typing.List[ReturnRequestItem]] = pydantic.Field(default=None)
+    """
+    Which of the return's `items` go in this package, and how many of each. When the retailer splits a return into several packages, pack each package's items with its label. Empty when unknown.
     """
 
     if IS_PYDANTIC_V2:

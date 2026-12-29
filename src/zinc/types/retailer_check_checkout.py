@@ -13,7 +13,7 @@ class RetailerCheckCheckout(UniversalBaseModel):
 
     guest_checkout: bool = pydantic.Field()
     """
-    Zinc can check out without a customer account — the store allows guests, or Zinc holds a shared account for it. When false, an order here must carry `retailer_credentials_id`.
+    Zinc can check out without a customer account — the store allows guests, or Zinc holds a shared account for it. When false, an order here must carry `retailer_credentials_id` (at Amazon, an account with Amazon Business access may order without one).
     """
 
     use_your_account: bool = pydantic.Field()

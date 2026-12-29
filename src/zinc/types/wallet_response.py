@@ -55,12 +55,17 @@ class WalletResponse(UniversalBaseModel):
 
     spendable_balance: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Balance available to spend on orders, in cents. Excludes in-flight Connect hold reservations, which transiently inflate `balance`. This is the figure the order balance check compares against.
+    Balance available to spend on orders, in cents. Excludes in-flight Connect hold reservations, which transiently inflate `balance`. This is the figure the order balance check compares against: when `pays_from_organization_wallet` is true, that is the organization wallet's spendable balance, not this wallet's.
     """
 
     order_fee_cents: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Zinc's API fee per order, in cents. An order needs `max_price + order_fee_cents` available (plus the notifications add-on when the order opts into customer emails).
+    Zinc's API fee per order, in cents. An order needs `max_price + order_fee_cents` available (plus the notifications add-on when the order opts into customer emails). When `pays_from_organization_wallet` is true, this is the organization wallet holder's fee, which is what your orders are charged.
+    """
+
+    pays_from_organization_wallet: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when your organization lets you spend from its wallet: your wallet-funded orders and data calls draw the organization wallet at its holder's prices, so `spendable_balance`, `order_fee_cents` and `fee_allowance` describe that wallet. `balance` is still this wallet's.
     """
 
     billed_by_invoice: typing.Optional[bool] = pydantic.Field(default=None)
@@ -70,12 +75,12 @@ class WalletResponse(UniversalBaseModel):
 
     fee_allowance: typing.Optional[WalletFeeAllowance] = pydantic.Field(default=None)
     """
-    Promotional fee-free orders and data calls granted to this account, or null when there are none. Not part of `balance`. While free orders remain, `order_fee_cents` is 0.
+    Promotional fee-free orders and data calls granted to this account (the organization wallet's holder, when `pays_from_organization_wallet` is true), or null when there are none. Not part of `balance`. While free orders remain, `order_fee_cents` is 0.
     """
 
     organization_wallet: typing.Optional[OrganizationWalletSummary] = pydantic.Field(default=None)
     """
-    Your organization's wallet, when it has one and it isn't this wallet: manual top-ups can be sent there. Null otherwise, in test mode, and for OAuth tokens. Orders still draw this wallet, not that one.
+    Your organization's wallet, when it has one and it isn't this wallet: manual top-ups can be sent there. Null otherwise, in test mode, and for OAuth tokens. Orders draw this wallet, not that one, unless `pays_from_organization_wallet` is true.
     """
 
     is_organization_wallet: typing.Optional[bool] = pydantic.Field(default=None)

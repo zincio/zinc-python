@@ -35,6 +35,11 @@ class UserUsageResponse(UniversalBaseModel):
     Most recent data calls, newest first, up to `recent`.
     """
 
+    fees_estimated: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True when the data fees in `metrics` are estimated rather than charged amounts: your organization's wallet pays for data calls (yours, or your teammates' on your wallet), and its batches mix members' calls. Each endpoint's fees are then your answered metered calls times the per-call price. Order fees are always exact.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:
