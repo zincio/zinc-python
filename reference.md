@@ -753,7 +753,23 @@ client.orders.create_order(
 <dl>
 <dd>
 
-**handling_days_max:** `typing.Optional[int]` — Optional ceiling on a seller's shipping and handling days. Omit or send null for no limit.
+**max_delivery_days:** `typing.Optional[int]` — Latest acceptable delivery, in calendar days from when Zinc places the order at the retailer: the order is placed only if the retailer's delivery estimate at checkout is at most this many days out, and otherwise fails with `delivery_date_exceeded` (with the estimated date in the message) before anything is placed or charged. Outside Amazon Business, a checkout that shows no delivery date fails the same way. Counted in UTC. Omit or send null for no limit. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days instead.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_delivery_date:** `typing.Optional[datetime.date]` — Latest acceptable delivery day, as an ISO date (`2026-12-22`): like `max_delivery_days`, but a fixed day, so an order that waits in the queue keeps the same deadline. Must not be in the past (UTC). When both are sent, the earlier limit applies. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days, counted from when the order is sent to v1.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**handling_days_max:** `typing.Optional[int]` — Deprecated: use `max_delivery_days`, which this is the old name of and behaves exactly like. Sending it together with `max_delivery_days` or `max_delivery_date` returns a 422.
     
 </dd>
 </dl>
@@ -2652,7 +2668,23 @@ client.agent.create_mpp_order(
 <dl>
 <dd>
 
-**handling_days_max:** `typing.Optional[int]` — Optional ceiling on a seller's shipping and handling days. Omit or send null for no limit.
+**max_delivery_days:** `typing.Optional[int]` — Latest acceptable delivery, in calendar days from when Zinc places the order at the retailer: the order is placed only if the retailer's delivery estimate at checkout is at most this many days out, and otherwise fails with `delivery_date_exceeded` (with the estimated date in the message) before anything is placed or charged. Outside Amazon Business, a checkout that shows no delivery date fails the same way. Counted in UTC. Omit or send null for no limit. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days instead.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**max_delivery_date:** `typing.Optional[datetime.date]` — Latest acceptable delivery day, as an ISO date (`2026-12-22`): like `max_delivery_days`, but a fixed day, so an order that waits in the queue keeps the same deadline. Must not be in the past (UTC). When both are sent, the earlier limit applies. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days, counted from when the order is sent to v1.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**handling_days_max:** `typing.Optional[int]` — Deprecated: use `max_delivery_days`, which this is the old name of and behaves exactly like. Sending it together with `max_delivery_days` or `max_delivery_date` returns a 422.
     
 </dd>
 </dl>

@@ -556,6 +556,8 @@ class RawOrdersClient:
         retailer_credentials_id: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         po_number: typing.Optional[str] = OMIT,
+        max_delivery_days: typing.Optional[int] = OMIT,
+        max_delivery_date: typing.Optional[dt.date] = OMIT,
         handling_days_max: typing.Optional[int] = OMIT,
         is_gift: typing.Optional[bool] = OMIT,
         gift_message: typing.Optional[str] = OMIT,
@@ -598,8 +600,14 @@ class RawOrdersClient:
         po_number : typing.Optional[str]
             Optional purchase order number for the order.
 
+        max_delivery_days : typing.Optional[int]
+            Latest acceptable delivery, in calendar days from when Zinc places the order at the retailer: the order is placed only if the retailer's delivery estimate at checkout is at most this many days out, and otherwise fails with `delivery_date_exceeded` (with the estimated date in the message) before anything is placed or charged. Outside Amazon Business, a checkout that shows no delivery date fails the same way. Counted in UTC. Omit or send null for no limit. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days instead.
+
+        max_delivery_date : typing.Optional[dt.date]
+            Latest acceptable delivery day, as an ISO date (`2026-12-22`): like `max_delivery_days`, but a fixed day, so an order that waits in the queue keeps the same deadline. Must not be in the past (UTC). When both are sent, the earlier limit applies. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days, counted from when the order is sent to v1.
+
         handling_days_max : typing.Optional[int]
-            Optional ceiling on a seller's shipping and handling days. Omit or send null for no limit.
+            Deprecated: use `max_delivery_days`, which this is the old name of and behaves exactly like. Sending it together with `max_delivery_days` or `max_delivery_date` returns a 422.
 
         is_gift : typing.Optional[bool]
             Mark the order as a gift, suppressing prices on the packing slip. If the retailer's checkout offers no free gift option, the order FAILS with `gift_option_unavailable` rather than being placed as a normal order — a gift that arrives with prices visible to the recipient is treated as worse than no order.
@@ -639,6 +647,8 @@ class RawOrdersClient:
                 "retailer_credentials_id": retailer_credentials_id,
                 "metadata": metadata,
                 "po_number": po_number,
+                "max_delivery_days": max_delivery_days,
+                "max_delivery_date": max_delivery_date,
                 "handling_days_max": handling_days_max,
                 "is_gift": is_gift,
                 "gift_message": gift_message,
@@ -1621,6 +1631,8 @@ class AsyncRawOrdersClient:
         retailer_credentials_id: typing.Optional[str] = OMIT,
         metadata: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         po_number: typing.Optional[str] = OMIT,
+        max_delivery_days: typing.Optional[int] = OMIT,
+        max_delivery_date: typing.Optional[dt.date] = OMIT,
         handling_days_max: typing.Optional[int] = OMIT,
         is_gift: typing.Optional[bool] = OMIT,
         gift_message: typing.Optional[str] = OMIT,
@@ -1663,8 +1675,14 @@ class AsyncRawOrdersClient:
         po_number : typing.Optional[str]
             Optional purchase order number for the order.
 
+        max_delivery_days : typing.Optional[int]
+            Latest acceptable delivery, in calendar days from when Zinc places the order at the retailer: the order is placed only if the retailer's delivery estimate at checkout is at most this many days out, and otherwise fails with `delivery_date_exceeded` (with the estimated date in the message) before anything is placed or charged. Outside Amazon Business, a checkout that shows no delivery date fails the same way. Counted in UTC. Omit or send null for no limit. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days instead.
+
+        max_delivery_date : typing.Optional[dt.date]
+            Latest acceptable delivery day, as an ISO date (`2026-12-22`): like `max_delivery_days`, but a fixed day, so an order that waits in the queue keeps the same deadline. Must not be in the past (UTC). When both are sent, the earlier limit applies. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days, counted from when the order is sent to v1.
+
         handling_days_max : typing.Optional[int]
-            Optional ceiling on a seller's shipping and handling days. Omit or send null for no limit.
+            Deprecated: use `max_delivery_days`, which this is the old name of and behaves exactly like. Sending it together with `max_delivery_days` or `max_delivery_date` returns a 422.
 
         is_gift : typing.Optional[bool]
             Mark the order as a gift, suppressing prices on the packing slip. If the retailer's checkout offers no free gift option, the order FAILS with `gift_option_unavailable` rather than being placed as a normal order — a gift that arrives with prices visible to the recipient is treated as worse than no order.
@@ -1704,6 +1722,8 @@ class AsyncRawOrdersClient:
                 "retailer_credentials_id": retailer_credentials_id,
                 "metadata": metadata,
                 "po_number": po_number,
+                "max_delivery_days": max_delivery_days,
+                "max_delivery_date": max_delivery_date,
                 "handling_days_max": handling_days_max,
                 "is_gift": is_gift,
                 "gift_message": gift_message,

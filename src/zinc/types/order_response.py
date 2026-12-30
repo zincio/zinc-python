@@ -63,9 +63,19 @@ class OrderResponse(UniversalBaseModel):
     Your purchase order number, if you sent one.
     """
 
+    max_delivery_days: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    The latest delivery you accept, in days from placement, whether you sent it as `max_delivery_days` or `handling_days_max`. Null means no limit.
+    """
+
+    max_delivery_date: typing.Optional[dt.date] = pydantic.Field(default=None)
+    """
+    The latest delivery day you accept. Null means no limit.
+    """
+
     handling_days_max: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Your ceiling on a seller's shipping and handling days. Null means no limit.
+    Deprecated: the same value as `max_delivery_days`.
     """
 
     is_gift: typing.Optional[bool] = pydantic.Field(default=None)
